@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'character.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
 
 part 'character_list.freezed.dart';
 part 'character_list.g.dart';

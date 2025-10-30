@@ -8,5 +8,6 @@ class CharactersEvent with _$CharactersEvent {
 
   const factory CharactersEvent.refreshCharacters() = RefreshCharacters;
 
-  const factory CharactersEvent.searchCharacters(String query) = SearchCharacters;
+  const factory CharactersEvent.searchCharacters(String query) =
+      SearchCharacters;
 }

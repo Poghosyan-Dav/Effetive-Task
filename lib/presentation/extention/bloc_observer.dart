@@ -1,35 +1,46 @@
-import 'dart:developer';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logger/logger.dart';
 
 class SimpleBlocObserver extends BlocObserver {
+  SimpleBlocObserver();
+
+  static final _logger = Logger(
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 5,
+      lineLength: 80,
+      colors: true,
+      printEmojis: true,
+      dateTimeFormat: DateTimeFormat.onlyTimeAndSinceStart,
+    ),
+    level: kReleaseMode ? Level.off : Level.debug,
+  );
+
   @override
   void onCreate(BlocBase bloc) {
     super.onCreate(bloc);
-    print('[BLOC_DEBUG] ${bloc.runtimeType} created');
+    _logger.i('[BLOC] ${bloc.runtimeType} created');
   }
 
   @override
   void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
-    print('[BLOC_DEBUG] ${bloc.runtimeType} state change:');
-    print('  From: ${change.currentState.runtimeType}');
-    print('  To: ${change.nextState.runtimeType}');
+    _logger.d('[BLOC] ${bloc.runtimeType} state change: '
+        'From ${change.currentState.runtimeType} '
+        '→ ${change.nextState.runtimeType}');
 
-    // Special logging for ChatBloc state changes
+
     if (bloc.runtimeType.toString().contains('Chat')) {
-      print('[BLOC_DEBUG] ChatBloc detailed state change:');
-      print('  Current state: ${change.currentState}');
-      print('  Next state: ${change.nextState}');
-
-      // Log message count changes
       final currentMessages = _getMessagesFromState(change.currentState);
       final nextMessages = _getMessagesFromState(change.nextState);
 
-      print('  Messages count: ${currentMessages?.length ?? 0} -> ${nextMessages?.length ?? 0}');
+      _logger.t('[CHAT] Detailed state change: '
+          '${currentMessages?.length ?? 0} → ${nextMessages?.length ?? 0} messages');
 
       if (nextMessages != null && nextMessages.isNotEmpty) {
-        print('  Last message: "${nextMessages.last.message}" from ${nextMessages.last.senderId}');
+        final last = nextMessages.last;
+        _logger.t('Last message: "${last.message}" from ${last.senderId}');
       }
     }
   }
@@ -37,8 +48,7 @@ class SimpleBlocObserver extends BlocObserver {
   @override
   void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
     super.onError(bloc, error, stackTrace);
-    print('[BLOC_DEBUG] ERROR in ${bloc.runtimeType}: $error');
-    print('[BLOC_DEBUG] StackTrace: $stackTrace');
+    _logger.e('[BLOC ERROR] ${bloc.runtimeType}', error: error, stackTrace: stackTrace);
   }
 
   List<dynamic>? _getMessagesFromState(dynamic state) {
@@ -46,8 +56,8 @@ class SimpleBlocObserver extends BlocObserver {
       if (state.toString().contains('ChatState') && state.messages != null) {
         return state.messages;
       }
-    } catch (e) {
-      // Ignore extraction errors
+    } catch (_) {
+
     }
     return null;
   }

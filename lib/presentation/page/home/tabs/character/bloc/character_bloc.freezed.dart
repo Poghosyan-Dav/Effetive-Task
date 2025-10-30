@@ -12,7 +12,8 @@ part of 'character_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$CharactersEvent {
@@ -22,16 +23,14 @@ mixin _$CharactersEvent {
     required TResult Function() loadNextPage,
     required TResult Function() refreshCharacters,
     required TResult Function(String query) searchCharacters,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadCharacters,
     TResult? Function()? loadNextPage,
     TResult? Function()? refreshCharacters,
     TResult? Function(String query)? searchCharacters,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadCharacters,
@@ -39,24 +38,21 @@ mixin _$CharactersEvent {
     TResult Function()? refreshCharacters,
     TResult Function(String query)? searchCharacters,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadCharacters value) loadCharacters,
     required TResult Function(LoadNextPage value) loadNextPage,
     required TResult Function(RefreshCharacters value) refreshCharacters,
     required TResult Function(SearchCharacters value) searchCharacters,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadCharacters value)? loadCharacters,
     TResult? Function(LoadNextPage value)? loadNextPage,
     TResult? Function(RefreshCharacters value)? refreshCharacters,
     TResult? Function(SearchCharacters value)? searchCharacters,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadCharacters value)? loadCharacters,
@@ -64,15 +60,15 @@ mixin _$CharactersEvent {
     TResult Function(RefreshCharacters value)? refreshCharacters,
     TResult Function(SearchCharacters value)? searchCharacters,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $CharactersEventCopyWith<$Res> {
   factory $CharactersEventCopyWith(
-          CharactersEvent value, $Res Function(CharactersEvent) then) =
-      _$CharactersEventCopyWithImpl<$Res, CharactersEvent>;
+    CharactersEvent value,
+    $Res Function(CharactersEvent) then,
+  ) = _$CharactersEventCopyWithImpl<$Res, CharactersEvent>;
 }
 
 /// @nodoc
@@ -88,9 +84,10 @@ class _$CharactersEventCopyWithImpl<$Res, $Val extends CharactersEvent>
 
 /// @nodoc
 abstract class _$$LoadCharactersImplCopyWith<$Res> {
-  factory _$$LoadCharactersImplCopyWith(_$LoadCharactersImpl value,
-          $Res Function(_$LoadCharactersImpl) then) =
-      __$$LoadCharactersImplCopyWithImpl<$Res>;
+  factory _$$LoadCharactersImplCopyWith(
+    _$LoadCharactersImpl value,
+    $Res Function(_$LoadCharactersImpl) then,
+  ) = __$$LoadCharactersImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -98,8 +95,9 @@ class __$$LoadCharactersImplCopyWithImpl<$Res>
     extends _$CharactersEventCopyWithImpl<$Res, _$LoadCharactersImpl>
     implements _$$LoadCharactersImplCopyWith<$Res> {
   __$$LoadCharactersImplCopyWithImpl(
-      _$LoadCharactersImpl _value, $Res Function(_$LoadCharactersImpl) _then)
-      : super(_value, _then);
+    _$LoadCharactersImpl _value,
+    $Res Function(_$LoadCharactersImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -203,8 +201,9 @@ abstract class LoadCharacters implements CharactersEvent {
 /// @nodoc
 abstract class _$$LoadNextPageImplCopyWith<$Res> {
   factory _$$LoadNextPageImplCopyWith(
-          _$LoadNextPageImpl value, $Res Function(_$LoadNextPageImpl) then) =
-      __$$LoadNextPageImplCopyWithImpl<$Res>;
+    _$LoadNextPageImpl value,
+    $Res Function(_$LoadNextPageImpl) then,
+  ) = __$$LoadNextPageImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -212,8 +211,9 @@ class __$$LoadNextPageImplCopyWithImpl<$Res>
     extends _$CharactersEventCopyWithImpl<$Res, _$LoadNextPageImpl>
     implements _$$LoadNextPageImplCopyWith<$Res> {
   __$$LoadNextPageImplCopyWithImpl(
-      _$LoadNextPageImpl _value, $Res Function(_$LoadNextPageImpl) _then)
-      : super(_value, _then);
+    _$LoadNextPageImpl _value,
+    $Res Function(_$LoadNextPageImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -316,18 +316,20 @@ abstract class LoadNextPage implements CharactersEvent {
 
 /// @nodoc
 abstract class _$$RefreshCharactersImplCopyWith<$Res> {
-  factory _$$RefreshCharactersImplCopyWith(_$RefreshCharactersImpl value,
-          $Res Function(_$RefreshCharactersImpl) then) =
-      __$$RefreshCharactersImplCopyWithImpl<$Res>;
+  factory _$$RefreshCharactersImplCopyWith(
+    _$RefreshCharactersImpl value,
+    $Res Function(_$RefreshCharactersImpl) then,
+  ) = __$$RefreshCharactersImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$RefreshCharactersImplCopyWithImpl<$Res>
     extends _$CharactersEventCopyWithImpl<$Res, _$RefreshCharactersImpl>
     implements _$$RefreshCharactersImplCopyWith<$Res> {
-  __$$RefreshCharactersImplCopyWithImpl(_$RefreshCharactersImpl _value,
-      $Res Function(_$RefreshCharactersImpl) _then)
-      : super(_value, _then);
+  __$$RefreshCharactersImplCopyWithImpl(
+    _$RefreshCharactersImpl _value,
+    $Res Function(_$RefreshCharactersImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -430,9 +432,10 @@ abstract class RefreshCharacters implements CharactersEvent {
 
 /// @nodoc
 abstract class _$$SearchCharactersImplCopyWith<$Res> {
-  factory _$$SearchCharactersImplCopyWith(_$SearchCharactersImpl value,
-          $Res Function(_$SearchCharactersImpl) then) =
-      __$$SearchCharactersImplCopyWithImpl<$Res>;
+  factory _$$SearchCharactersImplCopyWith(
+    _$SearchCharactersImpl value,
+    $Res Function(_$SearchCharactersImpl) then,
+  ) = __$$SearchCharactersImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String query});
 }
@@ -441,21 +444,22 @@ abstract class _$$SearchCharactersImplCopyWith<$Res> {
 class __$$SearchCharactersImplCopyWithImpl<$Res>
     extends _$CharactersEventCopyWithImpl<$Res, _$SearchCharactersImpl>
     implements _$$SearchCharactersImplCopyWith<$Res> {
-  __$$SearchCharactersImplCopyWithImpl(_$SearchCharactersImpl _value,
-      $Res Function(_$SearchCharactersImpl) _then)
-      : super(_value, _then);
+  __$$SearchCharactersImplCopyWithImpl(
+    _$SearchCharactersImpl _value,
+    $Res Function(_$SearchCharactersImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? query = null,
-  }) {
-    return _then(_$SearchCharactersImpl(
-      null == query
-          ? _value.query
-          : query // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? query = null}) {
+    return _then(
+      _$SearchCharactersImpl(
+        null == query
+            ? _value.query
+            : query // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -488,7 +492,9 @@ class _$SearchCharactersImpl implements SearchCharacters {
   @pragma('vm:prefer-inline')
   _$$SearchCharactersImplCopyWith<_$SearchCharactersImpl> get copyWith =>
       __$$SearchCharactersImplCopyWithImpl<_$SearchCharactersImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -580,50 +586,57 @@ mixin _$CharactersState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(List<Character> characters, bool isFirstFetch)
-        loading,
-    required TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)
-        loaded,
+    loading,
+    required TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )
+    loaded,
     required TResult Function(String message, List<Character> characters) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult? Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult? Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult? Function(String message, List<Character> characters)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult Function(String message, List<Character> characters)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(CharactersInitial value) initial,
     required TResult Function(CharactersLoading value) loading,
     required TResult Function(CharactersLoaded value) loaded,
     required TResult Function(CharactersError value) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(CharactersInitial value)? initial,
     TResult? Function(CharactersLoading value)? loading,
     TResult? Function(CharactersLoaded value)? loaded,
     TResult? Function(CharactersError value)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(CharactersInitial value)? initial,
@@ -631,15 +644,15 @@ mixin _$CharactersState {
     TResult Function(CharactersLoaded value)? loaded,
     TResult Function(CharactersError value)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $CharactersStateCopyWith<$Res> {
   factory $CharactersStateCopyWith(
-          CharactersState value, $Res Function(CharactersState) then) =
-      _$CharactersStateCopyWithImpl<$Res, CharactersState>;
+    CharactersState value,
+    $Res Function(CharactersState) then,
+  ) = _$CharactersStateCopyWithImpl<$Res, CharactersState>;
 }
 
 /// @nodoc
@@ -655,18 +668,20 @@ class _$CharactersStateCopyWithImpl<$Res, $Val extends CharactersState>
 
 /// @nodoc
 abstract class _$$CharactersInitialImplCopyWith<$Res> {
-  factory _$$CharactersInitialImplCopyWith(_$CharactersInitialImpl value,
-          $Res Function(_$CharactersInitialImpl) then) =
-      __$$CharactersInitialImplCopyWithImpl<$Res>;
+  factory _$$CharactersInitialImplCopyWith(
+    _$CharactersInitialImpl value,
+    $Res Function(_$CharactersInitialImpl) then,
+  ) = __$$CharactersInitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$CharactersInitialImplCopyWithImpl<$Res>
     extends _$CharactersStateCopyWithImpl<$Res, _$CharactersInitialImpl>
     implements _$$CharactersInitialImplCopyWith<$Res> {
-  __$$CharactersInitialImplCopyWithImpl(_$CharactersInitialImpl _value,
-      $Res Function(_$CharactersInitialImpl) _then)
-      : super(_value, _then);
+  __$$CharactersInitialImplCopyWithImpl(
+    _$CharactersInitialImpl _value,
+    $Res Function(_$CharactersInitialImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -693,10 +708,14 @@ class _$CharactersInitialImpl extends CharactersInitial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(List<Character> characters, bool isFirstFetch)
-        loading,
-    required TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)
-        loaded,
+    loading,
+    required TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )
+    loaded,
     required TResult Function(String message, List<Character> characters) error,
   }) {
     return initial();
@@ -707,9 +726,13 @@ class _$CharactersInitialImpl extends CharactersInitial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult? Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult? Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult? Function(String message, List<Character> characters)? error,
   }) {
     return initial?.call();
@@ -720,9 +743,13 @@ class _$CharactersInitialImpl extends CharactersInitial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult Function(String message, List<Character> characters)? error,
     required TResult orElse(),
   }) {
@@ -777,9 +804,10 @@ abstract class CharactersInitial extends CharactersState {
 
 /// @nodoc
 abstract class _$$CharactersLoadingImplCopyWith<$Res> {
-  factory _$$CharactersLoadingImplCopyWith(_$CharactersLoadingImpl value,
-          $Res Function(_$CharactersLoadingImpl) then) =
-      __$$CharactersLoadingImplCopyWithImpl<$Res>;
+  factory _$$CharactersLoadingImplCopyWith(
+    _$CharactersLoadingImpl value,
+    $Res Function(_$CharactersLoadingImpl) then,
+  ) = __$$CharactersLoadingImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<Character> characters, bool isFirstFetch});
 }
@@ -788,36 +816,37 @@ abstract class _$$CharactersLoadingImplCopyWith<$Res> {
 class __$$CharactersLoadingImplCopyWithImpl<$Res>
     extends _$CharactersStateCopyWithImpl<$Res, _$CharactersLoadingImpl>
     implements _$$CharactersLoadingImplCopyWith<$Res> {
-  __$$CharactersLoadingImplCopyWithImpl(_$CharactersLoadingImpl _value,
-      $Res Function(_$CharactersLoadingImpl) _then)
-      : super(_value, _then);
+  __$$CharactersLoadingImplCopyWithImpl(
+    _$CharactersLoadingImpl _value,
+    $Res Function(_$CharactersLoadingImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? characters = null,
-    Object? isFirstFetch = null,
-  }) {
-    return _then(_$CharactersLoadingImpl(
-      characters: null == characters
-          ? _value._characters
-          : characters // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      isFirstFetch: null == isFirstFetch
-          ? _value.isFirstFetch
-          : isFirstFetch // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+  $Res call({Object? characters = null, Object? isFirstFetch = null}) {
+    return _then(
+      _$CharactersLoadingImpl(
+        characters: null == characters
+            ? _value._characters
+            : characters // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        isFirstFetch: null == isFirstFetch
+            ? _value.isFirstFetch
+            : isFirstFetch // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$CharactersLoadingImpl extends CharactersLoading {
-  const _$CharactersLoadingImpl(
-      {final List<Character> characters = const [], this.isFirstFetch = false})
-      : _characters = characters,
-        super._();
+  const _$CharactersLoadingImpl({
+    final List<Character> characters = const [],
+    this.isFirstFetch = false,
+  }) : _characters = characters,
+       super._();
 
   final List<Character> _characters;
   @override
@@ -842,32 +871,43 @@ class _$CharactersLoadingImpl extends CharactersLoading {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CharactersLoadingImpl &&
-            const DeepCollectionEquality()
-                .equals(other._characters, _characters) &&
+            const DeepCollectionEquality().equals(
+              other._characters,
+              _characters,
+            ) &&
             (identical(other.isFirstFetch, isFirstFetch) ||
                 other.isFirstFetch == isFirstFetch));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType,
-      const DeepCollectionEquality().hash(_characters), isFirstFetch);
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_characters),
+    isFirstFetch,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$CharactersLoadingImplCopyWith<_$CharactersLoadingImpl> get copyWith =>
       __$$CharactersLoadingImplCopyWithImpl<_$CharactersLoadingImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(List<Character> characters, bool isFirstFetch)
-        loading,
-    required TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)
-        loaded,
+    loading,
+    required TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )
+    loaded,
     required TResult Function(String message, List<Character> characters) error,
   }) {
     return loading(characters, isFirstFetch);
@@ -878,9 +918,13 @@ class _$CharactersLoadingImpl extends CharactersLoading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult? Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult? Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult? Function(String message, List<Character> characters)? error,
   }) {
     return loading?.call(characters, isFirstFetch);
@@ -891,9 +935,13 @@ class _$CharactersLoadingImpl extends CharactersLoading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult Function(String message, List<Character> characters)? error,
     required TResult orElse(),
   }) {
@@ -942,9 +990,10 @@ class _$CharactersLoadingImpl extends CharactersLoading {
 }
 
 abstract class CharactersLoading extends CharactersState {
-  const factory CharactersLoading(
-      {final List<Character> characters,
-      final bool isFirstFetch}) = _$CharactersLoadingImpl;
+  const factory CharactersLoading({
+    final List<Character> characters,
+    final bool isFirstFetch,
+  }) = _$CharactersLoadingImpl;
   const CharactersLoading._() : super._();
 
   List<Character> get characters;
@@ -956,24 +1005,27 @@ abstract class CharactersLoading extends CharactersState {
 
 /// @nodoc
 abstract class _$$CharactersLoadedImplCopyWith<$Res> {
-  factory _$$CharactersLoadedImplCopyWith(_$CharactersLoadedImpl value,
-          $Res Function(_$CharactersLoadedImpl) then) =
-      __$$CharactersLoadedImplCopyWithImpl<$Res>;
+  factory _$$CharactersLoadedImplCopyWith(
+    _$CharactersLoadedImpl value,
+    $Res Function(_$CharactersLoadedImpl) then,
+  ) = __$$CharactersLoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call(
-      {List<Character> characters,
-      bool hasReachedMax,
-      int currentPage,
-      bool isLoadingMore});
+  $Res call({
+    List<Character> characters,
+    bool hasReachedMax,
+    int currentPage,
+    bool isLoadingMore,
+  });
 }
 
 /// @nodoc
 class __$$CharactersLoadedImplCopyWithImpl<$Res>
     extends _$CharactersStateCopyWithImpl<$Res, _$CharactersLoadedImpl>
     implements _$$CharactersLoadedImplCopyWith<$Res> {
-  __$$CharactersLoadedImplCopyWithImpl(_$CharactersLoadedImpl _value,
-      $Res Function(_$CharactersLoadedImpl) _then)
-      : super(_value, _then);
+  __$$CharactersLoadedImplCopyWithImpl(
+    _$CharactersLoadedImpl _value,
+    $Res Function(_$CharactersLoadedImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -983,37 +1035,39 @@ class __$$CharactersLoadedImplCopyWithImpl<$Res>
     Object? currentPage = null,
     Object? isLoadingMore = null,
   }) {
-    return _then(_$CharactersLoadedImpl(
-      characters: null == characters
-          ? _value._characters
-          : characters // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      hasReachedMax: null == hasReachedMax
-          ? _value.hasReachedMax
-          : hasReachedMax // ignore: cast_nullable_to_non_nullable
-              as bool,
-      currentPage: null == currentPage
-          ? _value.currentPage
-          : currentPage // ignore: cast_nullable_to_non_nullable
-              as int,
-      isLoadingMore: null == isLoadingMore
-          ? _value.isLoadingMore
-          : isLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$CharactersLoadedImpl(
+        characters: null == characters
+            ? _value._characters
+            : characters // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        hasReachedMax: null == hasReachedMax
+            ? _value.hasReachedMax
+            : hasReachedMax // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        currentPage: null == currentPage
+            ? _value.currentPage
+            : currentPage // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isLoadingMore: null == isLoadingMore
+            ? _value.isLoadingMore
+            : isLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$CharactersLoadedImpl extends CharactersLoaded {
-  const _$CharactersLoadedImpl(
-      {required final List<Character> characters,
-      this.hasReachedMax = false,
-      required this.currentPage,
-      this.isLoadingMore = false})
-      : _characters = characters,
-        super._();
+  const _$CharactersLoadedImpl({
+    required final List<Character> characters,
+    this.hasReachedMax = false,
+    required this.currentPage,
+    this.isLoadingMore = false,
+  }) : _characters = characters,
+       super._();
 
   final List<Character> _characters;
   @override
@@ -1042,8 +1096,10 @@ class _$CharactersLoadedImpl extends CharactersLoaded {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CharactersLoadedImpl &&
-            const DeepCollectionEquality()
-                .equals(other._characters, _characters) &&
+            const DeepCollectionEquality().equals(
+              other._characters,
+              _characters,
+            ) &&
             (identical(other.hasReachedMax, hasReachedMax) ||
                 other.hasReachedMax == hasReachedMax) &&
             (identical(other.currentPage, currentPage) ||
@@ -1054,28 +1110,35 @@ class _$CharactersLoadedImpl extends CharactersLoaded {
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_characters),
-      hasReachedMax,
-      currentPage,
-      isLoadingMore);
+    runtimeType,
+    const DeepCollectionEquality().hash(_characters),
+    hasReachedMax,
+    currentPage,
+    isLoadingMore,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$CharactersLoadedImplCopyWith<_$CharactersLoadedImpl> get copyWith =>
       __$$CharactersLoadedImplCopyWithImpl<_$CharactersLoadedImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(List<Character> characters, bool isFirstFetch)
-        loading,
-    required TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)
-        loaded,
+    loading,
+    required TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )
+    loaded,
     required TResult Function(String message, List<Character> characters) error,
   }) {
     return loaded(characters, hasReachedMax, currentPage, isLoadingMore);
@@ -1086,9 +1149,13 @@ class _$CharactersLoadedImpl extends CharactersLoaded {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult? Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult? Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult? Function(String message, List<Character> characters)? error,
   }) {
     return loaded?.call(characters, hasReachedMax, currentPage, isLoadingMore);
@@ -1099,9 +1166,13 @@ class _$CharactersLoadedImpl extends CharactersLoaded {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult Function(String message, List<Character> characters)? error,
     required TResult orElse(),
   }) {
@@ -1150,11 +1221,12 @@ class _$CharactersLoadedImpl extends CharactersLoaded {
 }
 
 abstract class CharactersLoaded extends CharactersState {
-  const factory CharactersLoaded(
-      {required final List<Character> characters,
-      final bool hasReachedMax,
-      required final int currentPage,
-      final bool isLoadingMore}) = _$CharactersLoadedImpl;
+  const factory CharactersLoaded({
+    required final List<Character> characters,
+    final bool hasReachedMax,
+    required final int currentPage,
+    final bool isLoadingMore,
+  }) = _$CharactersLoadedImpl;
   const CharactersLoaded._() : super._();
 
   List<Character> get characters;
@@ -1168,9 +1240,10 @@ abstract class CharactersLoaded extends CharactersState {
 
 /// @nodoc
 abstract class _$$CharactersErrorImplCopyWith<$Res> {
-  factory _$$CharactersErrorImplCopyWith(_$CharactersErrorImpl value,
-          $Res Function(_$CharactersErrorImpl) then) =
-      __$$CharactersErrorImplCopyWithImpl<$Res>;
+  factory _$$CharactersErrorImplCopyWith(
+    _$CharactersErrorImpl value,
+    $Res Function(_$CharactersErrorImpl) then,
+  ) = __$$CharactersErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message, List<Character> characters});
 }
@@ -1180,35 +1253,36 @@ class __$$CharactersErrorImplCopyWithImpl<$Res>
     extends _$CharactersStateCopyWithImpl<$Res, _$CharactersErrorImpl>
     implements _$$CharactersErrorImplCopyWith<$Res> {
   __$$CharactersErrorImplCopyWithImpl(
-      _$CharactersErrorImpl _value, $Res Function(_$CharactersErrorImpl) _then)
-      : super(_value, _then);
+    _$CharactersErrorImpl _value,
+    $Res Function(_$CharactersErrorImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-    Object? characters = null,
-  }) {
-    return _then(_$CharactersErrorImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      characters: null == characters
-          ? _value._characters
-          : characters // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-    ));
+  $Res call({Object? message = null, Object? characters = null}) {
+    return _then(
+      _$CharactersErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        characters: null == characters
+            ? _value._characters
+            : characters // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$CharactersErrorImpl extends CharactersError {
-  const _$CharactersErrorImpl(
-      {required this.message, final List<Character> characters = const []})
-      : _characters = characters,
-        super._();
+  const _$CharactersErrorImpl({
+    required this.message,
+    final List<Character> characters = const [],
+  }) : _characters = characters,
+       super._();
 
   @override
   final String message;
@@ -1232,30 +1306,41 @@ class _$CharactersErrorImpl extends CharactersError {
         (other.runtimeType == runtimeType &&
             other is _$CharactersErrorImpl &&
             (identical(other.message, message) || other.message == message) &&
-            const DeepCollectionEquality()
-                .equals(other._characters, _characters));
+            const DeepCollectionEquality().equals(
+              other._characters,
+              _characters,
+            ));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, message, const DeepCollectionEquality().hash(_characters));
+    runtimeType,
+    message,
+    const DeepCollectionEquality().hash(_characters),
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$CharactersErrorImplCopyWith<_$CharactersErrorImpl> get copyWith =>
       __$$CharactersErrorImplCopyWithImpl<_$CharactersErrorImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(List<Character> characters, bool isFirstFetch)
-        loading,
-    required TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)
-        loaded,
+    loading,
+    required TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )
+    loaded,
     required TResult Function(String message, List<Character> characters) error,
   }) {
     return error(message, characters);
@@ -1266,9 +1351,13 @@ class _$CharactersErrorImpl extends CharactersError {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult? Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult? Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult? Function(String message, List<Character> characters)? error,
   }) {
     return error?.call(message, characters);
@@ -1279,9 +1368,13 @@ class _$CharactersErrorImpl extends CharactersError {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(List<Character> characters, bool isFirstFetch)? loading,
-    TResult Function(List<Character> characters, bool hasReachedMax,
-            int currentPage, bool isLoadingMore)?
-        loaded,
+    TResult Function(
+      List<Character> characters,
+      bool hasReachedMax,
+      int currentPage,
+      bool isLoadingMore,
+    )?
+    loaded,
     TResult Function(String message, List<Character> characters)? error,
     required TResult orElse(),
   }) {
@@ -1330,9 +1423,10 @@ class _$CharactersErrorImpl extends CharactersError {
 }
 
 abstract class CharactersError extends CharactersState {
-  const factory CharactersError(
-      {required final String message,
-      final List<Character> characters}) = _$CharactersErrorImpl;
+  const factory CharactersError({
+    required final String message,
+    final List<Character> characters,
+  }) = _$CharactersErrorImpl;
   const CharactersError._() : super._();
 
   String get message;

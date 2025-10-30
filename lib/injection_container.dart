@@ -1,127 +1,96 @@
+// injection_container.dart
+import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 import 'package:connectivity_plus/connectivity_plus.dart';
+
+// Blocs
 import 'package:effective_mobile_task/presentation/appbloc/app_bloc/app_bloc.dart';
 import 'package:effective_mobile_task/presentation/page/home/tabs/character/bloc/character_bloc.dart';
 import 'package:effective_mobile_task/presentation/page/home/tabs/favorites/bloc/favorites_bloc.dart';
+import 'package:effective_mobile_task/features/connectivity/bloc/connectivity_bloc.dart';
+
+// Repositories
+import 'package:effective_mobile_task/domain/repo/character_repository.dart';
+import 'package:effective_mobile_task/domain/repo/favorites_repository.dart';
+import 'package:effective_mobile_task/domain/repo/settings_repository.dart';
+
+// Data Sources
+import 'package:effective_mobile_task/domain/repo/datasource/character_local_data_source.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/character_remote_data_source.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/favorites_local_data_source.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/settings_local_data_source.dart';
+
+// Implementations
+import 'package:effective_mobile_task/data/datasources/character_local_data_source_impl.dart';
+import 'package:effective_mobile_task/data/datasources/character_remote_data_source_impl.dart';
+import 'package:effective_mobile_task/data/datasources/favorites_local_data_source_impl.dart';
+import 'package:effective_mobile_task/data/datasources/settings_local_data_source_impl.dart';
+import 'package:effective_mobile_task/data/repo/character_repository_impl.dart';
+import 'package:effective_mobile_task/data/repo/favorites_repository_impl.dart';
+import 'package:effective_mobile_task/data/repo/settings_repository_impl.dart';
+
+// Router
 import 'package:effective_mobile_task/presentation/router/app_router.dart';
-import 'package:get_it/get_it.dart';
-import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
-
-
-import 'data/datasources/character_local_data_source_impl.dart';
-import 'data/datasources/character_remote_data_source_impl.dart';
-import 'data/datasources/favorites_local_data_source_impl.dart';
-import 'data/datasources/settings_local_data_source_impl.dart';
-import 'data/repo/character_repository_impl.dart';
-import 'data/repo/favorites_repository_impl.dart';
-import 'data/repo/settings_repository_impl.dart';
-import 'domain/repo/character_repository.dart';
-import 'domain/repo/datasource/character_local_data_source.dart';
-import 'domain/repo/datasource/character_remote_data_source.dart';
-import 'domain/repo/datasource/favorites_local_data_source.dart';
-import 'domain/repo/datasource/settings_local_data_source.dart';
-import 'domain/repo/favorites_repository.dart';
-import 'domain/repo/settings_repository.dart';
-import 'features/connectivity/bloc/connectivity_bloc.dart';
-
-final GetIt sl = GetIt.instance;
-void _initRouter() {
-  sl.registerSingleton<AppRouter>(AppRouter());
-}
+final sl = GetIt.instance;
 
 Future<void> init() async {
-  //! External dependencies
-  await _initExternalDependencies();
-
-  //! Data Sources
-  _initDataSources();
-
-  //! Repositories
-  _initRepositories();
-
-  //! BLoCs
-  _initBlocs();
-
-  _initRouter();
-
-}
-
-Future<void> _initExternalDependencies() async {
-  // HTTP Client
-  sl.registerLazySingleton(() => http.Client());
-
-  // Shared Preferences
+  //! External
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
-  // Connectivity
-  sl.registerLazySingleton(() => Connectivity());
-}
+  sl.registerLazySingleton(() => http.Client());
 
+  //  Connectivity
+  sl.registerLazySingleton<Connectivity>(() => Connectivity());
 
-void _initDataSources() {
-  // Character Remote Data Source
+  //! App Router
+  sl.registerLazySingleton<AppRouter>(() => AppRouter());
+
+  //! Data Sources
   sl.registerLazySingleton<CharacterRemoteDataSource>(
-        () => CharacterRemoteDataSourceImpl(client: sl()),
+    () => CharacterRemoteDataSourceImpl(client: sl()),
   );
 
-  // Character Local Data Source
   sl.registerLazySingleton<CharacterLocalDataSource>(
-        () => CharacterLocalDataSourceImpl(),
+    () => CharacterLocalDataSourceImpl(),
   );
 
-  // Favorites Local Data Source
   sl.registerLazySingleton<FavoritesLocalDataSource>(
-        () => FavoritesLocalDataSourceImpl(),
+    () => FavoritesLocalDataSourceImpl(),
   );
 
-  // Settings Local Data Source
   sl.registerLazySingleton<SettingsLocalDataSource>(
-        () => SettingsLocalDataSourceImpl(),
+    () => SettingsLocalDataSourceImpl(),
   );
-}
 
-void _initRepositories() {
-  // Character Repository
+  //! Repository
   sl.registerLazySingleton<CharacterRepository>(
-        () => CharacterRepositoryImpl(
-      remoteDataSource: sl(),
-      localDataSource: sl(),
-    ),
+    () =>
+        CharacterRepositoryImpl(remoteDataSource: sl(), localDataSource: sl()),
   );
 
-  // Favorites Repository
   sl.registerLazySingleton<FavoritesRepository>(
-        () => FavoritesRepositoryImpl(localDataSource: sl()),
+    () => FavoritesRepositoryImpl(localDataSource: sl()),
   );
 
-  // Settings Repository
   sl.registerLazySingleton<SettingsRepository>(
-        () => SettingsRepositoryImpl(localDataSource: sl()),
+    () => SettingsRepositoryImpl(localDataSource: sl()),
+  );
+
+  //! Bloc
+  sl.registerFactory<AppBloc>(() => AppBloc(sl<SettingsRepository>()));
+
+  sl.registerFactory<CharactersBloc>(
+    () => CharactersBloc(repository: sl<CharacterRepository>()),
+  );
+
+  sl.registerFactory<FavoritesBloc>(
+    () => FavoritesBloc(favoritesRepository: sl<FavoritesRepository>()),
+  );
+
+  sl.registerFactory<ConnectivityBloc>(
+    () => ConnectivityBloc(connectivity: sl<Connectivity>()),
   );
 }
-
-void _initBlocs() {
-  // Characters BLoC
-  sl.registerFactory(
-        () => CharactersBloc(repository: sl()),
-  );
-
-  // Favorites BLoC
-  sl.registerFactory(
-        () => FavoritesBloc(favoritesRepository: sl()),
-  );
-
-  // App BLoC
-  sl.registerSingleton<AppBloc>(
-    AppBloc(sl()),
-  );
-
-  sl.registerLazySingleton<ConnectivityBloc>(
-        () => ConnectivityBloc(connectivity: sl()),
-  );
-}
-
-// Helper method для получения BLoC'ов с автоматическим созданием
-//T getBloc<T extends BlocBase>() => sl.get<T>();

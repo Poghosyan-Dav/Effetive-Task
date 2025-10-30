@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../domain/entities/app_settings.dart';
-import '../../../domain/repo/settings_repository.dart';
+import 'package:effective_mobile_task/domain/entities/app_settings.dart';
+import 'package:effective_mobile_task/domain/repo/settings_repository.dart';
 
 part 'app_event.dart';
 part 'app_state.dart';
@@ -17,27 +17,23 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     on<ChangeLanguage>(_onChangeLanguage);
   }
 
-  Future<void> _onInitialize(
-      Initialize event,
-      Emitter<AppState> emit,
-      ) async {
+  Future<void> _onInitialize(Initialize event, Emitter<AppState> emit) async {
     try {
       final settings = await _settingsRepository.getSettings();
 
-      emit(state.copyWith(
-        isDarkMode: settings.isDarkMode,
-        language: settings.language,
-        isInitialized: true,
-      ));
+      emit(
+        state.copyWith(
+          isDarkMode: settings.isDarkMode,
+          language: settings.language,
+          isInitialized: true,
+        ),
+      );
     } catch (error) {
       emit(state.copyWith(isInitialized: true));
     }
   }
 
-  Future<void> _onToggleTheme(
-      ToggleTheme event,
-      Emitter<AppState> emit,
-      ) async {
+  Future<void> _onToggleTheme(ToggleTheme event, Emitter<AppState> emit) async {
     final newThemeMode = !state.isDarkMode;
 
     await _settingsRepository.saveSettings(
@@ -48,9 +44,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   Future<void> _onChangeLanguage(
-      ChangeLanguage event,
-      Emitter<AppState> emit,
-      ) async {
+    ChangeLanguage event,
+    Emitter<AppState> emit,
+  ) async {
     await _settingsRepository.saveSettings(
       settings: AppSettings(language: event.language),
     );

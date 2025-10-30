@@ -12,7 +12,8 @@ part of 'app_settings.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) {
   return _AppSettings.fromJson(json);
@@ -33,8 +34,9 @@ mixin _$AppSettings {
 /// @nodoc
 abstract class $AppSettingsCopyWith<$Res> {
   factory $AppSettingsCopyWith(
-          AppSettings value, $Res Function(AppSettings) then) =
-      _$AppSettingsCopyWithImpl<$Res, AppSettings>;
+    AppSettings value,
+    $Res Function(AppSettings) then,
+  ) = _$AppSettingsCopyWithImpl<$Res, AppSettings>;
   @useResult
   $Res call({bool isDarkMode, String sortFavoritesBy, String language});
 }
@@ -56,20 +58,23 @@ class _$AppSettingsCopyWithImpl<$Res, $Val extends AppSettings>
     Object? sortFavoritesBy = null,
     Object? language = null,
   }) {
-    return _then(_value.copyWith(
-      isDarkMode: null == isDarkMode
-          ? _value.isDarkMode
-          : isDarkMode // ignore: cast_nullable_to_non_nullable
-              as bool,
-      sortFavoritesBy: null == sortFavoritesBy
-          ? _value.sortFavoritesBy
-          : sortFavoritesBy // ignore: cast_nullable_to_non_nullable
-              as String,
-      language: null == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isDarkMode: null == isDarkMode
+                ? _value.isDarkMode
+                : isDarkMode // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            sortFavoritesBy: null == sortFavoritesBy
+                ? _value.sortFavoritesBy
+                : sortFavoritesBy // ignore: cast_nullable_to_non_nullable
+                      as String,
+            language: null == language
+                ? _value.language
+                : language // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -77,8 +82,9 @@ class _$AppSettingsCopyWithImpl<$Res, $Val extends AppSettings>
 abstract class _$$AppSettingsImplCopyWith<$Res>
     implements $AppSettingsCopyWith<$Res> {
   factory _$$AppSettingsImplCopyWith(
-          _$AppSettingsImpl value, $Res Function(_$AppSettingsImpl) then) =
-      __$$AppSettingsImplCopyWithImpl<$Res>;
+    _$AppSettingsImpl value,
+    $Res Function(_$AppSettingsImpl) then,
+  ) = __$$AppSettingsImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isDarkMode, String sortFavoritesBy, String language});
@@ -89,8 +95,9 @@ class __$$AppSettingsImplCopyWithImpl<$Res>
     extends _$AppSettingsCopyWithImpl<$Res, _$AppSettingsImpl>
     implements _$$AppSettingsImplCopyWith<$Res> {
   __$$AppSettingsImplCopyWithImpl(
-      _$AppSettingsImpl _value, $Res Function(_$AppSettingsImpl) _then)
-      : super(_value, _then);
+    _$AppSettingsImpl _value,
+    $Res Function(_$AppSettingsImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -99,30 +106,33 @@ class __$$AppSettingsImplCopyWithImpl<$Res>
     Object? sortFavoritesBy = null,
     Object? language = null,
   }) {
-    return _then(_$AppSettingsImpl(
-      isDarkMode: null == isDarkMode
-          ? _value.isDarkMode
-          : isDarkMode // ignore: cast_nullable_to_non_nullable
-              as bool,
-      sortFavoritesBy: null == sortFavoritesBy
-          ? _value.sortFavoritesBy
-          : sortFavoritesBy // ignore: cast_nullable_to_non_nullable
-              as String,
-      language: null == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$AppSettingsImpl(
+        isDarkMode: null == isDarkMode
+            ? _value.isDarkMode
+            : isDarkMode // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        sortFavoritesBy: null == sortFavoritesBy
+            ? _value.sortFavoritesBy
+            : sortFavoritesBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+        language: null == language
+            ? _value.language
+            : language // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$AppSettingsImpl implements _AppSettings {
-  const _$AppSettingsImpl(
-      {this.isDarkMode = false,
-      this.sortFavoritesBy = 'name',
-      this.language = 'ru'});
+  const _$AppSettingsImpl({
+    this.isDarkMode = false,
+    this.sortFavoritesBy = 'name',
+    this.language = 'ru',
+  });
 
   factory _$AppSettingsImpl.fromJson(Map<String, dynamic> json) =>
       _$$AppSettingsImplFromJson(json);
@@ -168,17 +178,16 @@ class _$AppSettingsImpl implements _AppSettings {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$AppSettingsImplToJson(
-      this,
-    );
+    return _$$AppSettingsImplToJson(this);
   }
 }
 
 abstract class _AppSettings implements AppSettings {
-  const factory _AppSettings(
-      {final bool isDarkMode,
-      final String sortFavoritesBy,
-      final String language}) = _$AppSettingsImpl;
+  const factory _AppSettings({
+    final bool isDarkMode,
+    final String sortFavoritesBy,
+    final String language,
+  }) = _$AppSettingsImpl;
 
   factory _AppSettings.fromJson(Map<String, dynamic> json) =
       _$AppSettingsImpl.fromJson;

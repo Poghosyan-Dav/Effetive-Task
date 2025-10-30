@@ -6,23 +6,23 @@ part of 'character.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CharacterImpl _$$CharacterImplFromJson(Map<String, dynamic> json) =>
-    _$CharacterImpl(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      status: json['status'] as String,
-      species: json['species'] as String,
-      type: json['type'] as String?,
-      gender: json['gender'] as String,
-      origin:
-          CharacterLocation.fromJson(json['origin'] as Map<String, dynamic>),
-      location:
-          CharacterLocation.fromJson(json['location'] as Map<String, dynamic>),
-      image: json['image'] as String,
-      episode:
-          (json['episode'] as List<dynamic>).map((e) => e as String).toList(),
-      created: DateTime.parse(json['created'] as String),
-    );
+_$CharacterImpl _$$CharacterImplFromJson(
+  Map<String, dynamic> json,
+) => _$CharacterImpl(
+  id: (json['id'] as num).toInt(),
+  name: json['name'] as String,
+  status: json['status'] as String,
+  species: json['species'] as String,
+  type: json['type'] as String?,
+  gender: json['gender'] as String,
+  origin: CharacterLocation.fromJson(json['origin'] as Map<String, dynamic>),
+  location: CharacterLocation.fromJson(
+    json['location'] as Map<String, dynamic>,
+  ),
+  image: json['image'] as String,
+  episode: (json['episode'] as List<dynamic>).map((e) => e as String).toList(),
+  created: DateTime.parse(json['created'] as String),
+);
 
 Map<String, dynamic> _$$CharacterImplToJson(_$CharacterImpl instance) =>
     <String, dynamic>{
@@ -40,15 +40,12 @@ Map<String, dynamic> _$$CharacterImplToJson(_$CharacterImpl instance) =>
     };
 
 _$CharacterLocationImpl _$$CharacterLocationImplFromJson(
-        Map<String, dynamic> json) =>
-    _$CharacterLocationImpl(
-      name: json['name'] as String,
-      url: json['url'] as String,
-    );
+  Map<String, dynamic> json,
+) => _$CharacterLocationImpl(
+  name: json['name'] as String,
+  url: json['url'] as String,
+);
 
 Map<String, dynamic> _$$CharacterLocationImplToJson(
-        _$CharacterLocationImpl instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'url': instance.url,
-    };
+  _$CharacterLocationImpl instance,
+) => <String, dynamic>{'name': instance.name, 'url': instance.url};

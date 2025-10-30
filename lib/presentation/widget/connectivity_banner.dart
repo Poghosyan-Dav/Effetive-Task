@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/connectivity/bloc/connectivity_bloc.dart';
-import '../../features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/features/connectivity/bloc/connectivity_bloc.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
 
 class ConnectivityBanner extends StatelessWidget {
   const ConnectivityBanner({super.key});
@@ -37,7 +37,12 @@ class ConnectivityBanner extends StatelessWidget {
     );
   }
 
-  Widget _buildBanner(BuildContext context, String text, Color color, IconData icon) {
+  Widget _buildBanner(
+    BuildContext context,
+    String text,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       key: ValueKey(text),
       width: double.infinity,
@@ -59,9 +64,8 @@ class ConnectivityBanner extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white, size: 20),
-            onPressed: () => context.read<ConnectivityBloc>().add(
-              const CheckConnection(),
-            ),
+            onPressed: () =>
+                context.read<ConnectivityBloc>().add(const CheckConnection()),
           ),
         ],
       ),

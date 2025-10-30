@@ -8,9 +8,6 @@ class AppState with _$AppState {
     required bool isInitialized,
   }) = _AppState;
 
-  factory AppState.initial() => const AppState(
-    isDarkMode: false,
-    language: 'ru',
-    isInitialized: false,
-  );
+  factory AppState.initial() =>
+      const AppState(isDarkMode: false, language: 'ru', isInitialized: false);
 }

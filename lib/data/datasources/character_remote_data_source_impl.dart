@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 import 'package:http/http.dart' as http;
 
-import '../../domain/entities/character.dart';
-import '../../domain/repo/datasource/character_remote_data_source.dart';
-import '../exceptions/api_exception.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/character_remote_data_source.dart';
+import 'package:effective_mobile_task/data/exceptions/api_exception.dart';
 
 class CharacterRemoteDataSourceImpl implements CharacterRemoteDataSource {
   final http.Client client;
@@ -13,7 +13,10 @@ class CharacterRemoteDataSourceImpl implements CharacterRemoteDataSource {
   CharacterRemoteDataSourceImpl({required this.client});
 
   @override
-  Future<List<Character>> getCharacters({required int page, String? query}) async {
+  Future<List<Character>> getCharacters({
+    required int page,
+    String? query,
+  }) async {
     try {
       final url = query != null
           ? '$baseUrl/character/?page=$page&name=$query'
@@ -63,7 +66,9 @@ class CharacterRemoteDataSourceImpl implements CharacterRemoteDataSource {
       if (ids.isEmpty) return [];
 
       final idsString = ids.join(',');
-      final response = await client.get(Uri.parse('$baseUrl/character/$idsString'));
+      final response = await client.get(
+        Uri.parse('$baseUrl/character/$idsString'),
+      );
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

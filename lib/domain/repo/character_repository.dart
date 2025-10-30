@@ -1,11 +1,7 @@
-
-import '../entities/character.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
 
 abstract class CharacterRepository {
-  Future<List<Character>> getCharacters({
-    required int page,
-    String? query,
-  });
+  Future<List<Character>> getCharacters({required int page, String? query});
 
   Future<Character> getCharacterById(int id);
 

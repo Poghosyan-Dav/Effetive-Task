@@ -2,11 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/character.dart';
-import '../../features/core/constants/app_strings.dart';
-import '../page/home/tabs/favorites/bloc/favorites_bloc.dart';
-import '../router/app_router.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/favorites/bloc/favorites_bloc.dart';
+import 'package:effective_mobile_task/presentation/router/app_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 class CharacterCard extends StatelessWidget {
   final Character character;
   final bool showStatusIndicator;
@@ -46,7 +47,8 @@ class CharacterCard extends StatelessWidget {
       alignment: Alignment.bottomRight,
       children: [
         Hero(
-          tag: 'character-${character.id}-${DateTime.now().millisecondsSinceEpoch}',
+          tag:
+              'character-${character.id}-${DateTime.now().millisecondsSinceEpoch}',
           child: ClipOval(
             child: CachedNetworkImage(
               imageUrl: character.image,
@@ -71,7 +73,11 @@ class CharacterCard extends StatelessWidget {
                   color: Colors.grey[300],
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.error, size: 28, color: Colors.redAccent),
+                child: const Icon(
+                  Icons.error,
+                  size: 28,
+                  color: Colors.redAccent,
+                ),
               ),
               width: 60,
               height: 60,
@@ -83,7 +89,6 @@ class CharacterCard extends StatelessWidget {
       ],
     );
   }
-
 
   Widget _buildStatusIndicator() {
     Color statusColor;
@@ -115,28 +120,19 @@ class CharacterCard extends StatelessWidget {
       children: [
         Text(
           character.name,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 4),
         Text(
           '${character.species} • ${character.gender}',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey[600],
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.grey[600]),
         ),
         const SizedBox(height: 2),
         Text(
           character.location.name,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[500],
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.grey[500]),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -146,7 +142,11 @@ class CharacterCard extends StatelessWidget {
 
   Widget _buildFavoriteButton(BuildContext context) {
     return BlocBuilder<FavoritesBloc, FavoritesState>(
-      buildWhen: (previous, current) => true,
+      buildWhen: (previous, current) {
+        final wasFavorite = previous.favorites.any((c) => c.id == character.id);
+        final isFavorite = current.favorites.any((c) => c.id == character.id);
+        return wasFavorite != isFavorite;
+      },
       builder: (context, state) {
         final isFavorite = state.favorites.any((c) => c.id == character.id);
 
@@ -167,11 +167,12 @@ class CharacterCard extends StatelessWidget {
   }
 
   void _toggleFavorite(BuildContext context, bool isFavorite) {
-    if (isFavorite) {
-      context.read<FavoritesBloc>().add(RemoveFromFavorites(character));
-    } else {
-      context.read<FavoritesBloc>().add(AddToFavorites(character));
+    final favoritesBloc = context.read<FavoritesBloc>();
 
+    if (isFavorite) {
+      favoritesBloc.add(FavoritesEvent.removeFromFavorites(character));
+    } else {
+      favoritesBloc.add(FavoritesEvent.addToFavorites(character));
       _showFavoriteSnackbar(context);
     }
   }

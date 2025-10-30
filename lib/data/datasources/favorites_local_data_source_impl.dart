@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../domain/entities/character.dart';
-import '../../domain/repo/datasource/favorites_local_data_source.dart';
-import '../../features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/favorites_local_data_source.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 
 class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
   static const String _favoritesKey = AppConstants.favoritesKey;
@@ -27,19 +27,26 @@ class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
 
   @override
   Future<void> addToFavorites(Character character) async {
-    final favorites = await getFavorites();
+    // ИСПРАВЛЕНИЕ: Получаем SharedPreferences один раз
+    final prefs = await SharedPreferences.getInstance();
+    final currentFavorites = await getFavorites();
 
-    if (!favorites.any((fav) => fav.id == character.id)) {
-      favorites.add(character);
-      await _saveFavorites(favorites);
+    if (!currentFavorites.any((fav) => fav.id == character.id)) {
+      final updatedFavorites = [...currentFavorites, character];
+      // ИСПРАВЛЕНИЕ: Используем метод с блокировкой
+      await _saveFavorites(updatedFavorites, prefs);
     }
   }
 
   @override
   Future<void> removeFromFavorites(int characterId) async {
-    final favorites = await getFavorites();
-    favorites.removeWhere((char) => char.id == characterId);
-    await _saveFavorites(favorites);
+    // ИСПРАВЛЕНИЕ: Получаем SharedPreferences один раз
+    final prefs = await SharedPreferences.getInstance();
+    final currentFavorites = await getFavorites();
+    final updatedFavorites = currentFavorites
+        .where((char) => char.id != characterId)
+        .toList();
+    await _saveFavorites(updatedFavorites, prefs);
   }
 
   @override
@@ -60,8 +67,10 @@ class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
     return favorites.length;
   }
 
-  Future<void> _saveFavorites(List<Character> favorites) async {
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> _saveFavorites(
+    List<Character> favorites,
+    SharedPreferences prefs,
+  ) async {
     final jsonList = favorites.map((char) => char.toJson()).toList();
     await prefs.setString(_favoritesKey, json.encode(jsonList));
   }

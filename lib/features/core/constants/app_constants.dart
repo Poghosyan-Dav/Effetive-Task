@@ -35,7 +35,6 @@ class AppConstants {
   static const int minSearchLength = 2;
   static const int maxSearchLength = 50;
 
-
   // Sort options
   static const String sortByName = 'name';
   static const String sortByNameDesc = 'name_desc';

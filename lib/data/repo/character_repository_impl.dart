@@ -1,9 +1,7 @@
-import 'dart:convert';
-
-import '../../domain/entities/character.dart';
-import '../../domain/repo/character_repository.dart';
-import '../../domain/repo/datasource/character_local_data_source.dart';
-import '../../domain/repo/datasource/character_remote_data_source.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/character_repository.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/character_local_data_source.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/character_remote_data_source.dart';
 
 class CharacterRepositoryImpl implements CharacterRepository {
   final CharacterRemoteDataSource _remoteDataSource;
@@ -12,8 +10,8 @@ class CharacterRepositoryImpl implements CharacterRepository {
   CharacterRepositoryImpl({
     required CharacterRemoteDataSource remoteDataSource,
     required CharacterLocalDataSource localDataSource,
-  })  : _remoteDataSource = remoteDataSource,
-        _localDataSource = localDataSource;
+  }) : _remoteDataSource = remoteDataSource,
+       _localDataSource = localDataSource;
 
   @override
   Future<List<Character>> getCharacters({
@@ -26,22 +24,25 @@ class CharacterRepositoryImpl implements CharacterRepository {
         query: query,
       );
 
-      if (query == null) {
-        await cacheCharacters(characters);
+      // ИСПРАВЛЕНИЕ: Кэшируем только при обычной загрузке (не поиске)
+      if (query == null && characters.isNotEmpty) {
+        await _localDataSource.cacheCharacters(characters);
       }
 
       return characters;
     } catch (e) {
+      // ИСПРАВЛЕНИЕ: Возвращаем кэш только для обычной загрузки
       if (query == null) {
-        final hasCache = await hasCachedData();
-        if (hasCache) {
-          final cached = await getCachedCharacters();
+        final cachedCharacters = await _localDataSource.getCachedCharacters();
+        if (cachedCharacters.isNotEmpty) {
           final startIndex = (page - 1) * 20;
-          if (startIndex < cached.length) {
+          if (startIndex < cachedCharacters.length) {
             final endIndex = startIndex + 20;
-            return cached.sublist(
+            return cachedCharacters.sublist(
               startIndex,
-              endIndex.clamp(0, cached.length),
+              endIndex < cachedCharacters.length
+                  ? endIndex
+                  : cachedCharacters.length,
             );
           }
         }
@@ -56,6 +57,7 @@ class CharacterRepositoryImpl implements CharacterRepository {
       return await _remoteDataSource.getCharacterById(id);
     } catch (e) {
       final cached = await _localDataSource.getCharacterById(id);
+      // ИСПРАВЛЕНИЕ: Проверяем на null вместо Character.empty()
       if (cached != null) return cached;
       rethrow;
     }
@@ -76,10 +78,7 @@ class CharacterRepositoryImpl implements CharacterRepository {
     try {
       return await _remoteDataSource.searchCharacters(query);
     } catch (e) {
-      final cachedCharacters = await getCachedCharacters();
-      return cachedCharacters
-          .where((char) => char.name.toLowerCase().contains(query.toLowerCase()))
-          .toList();
+      return [];
     }
   }
 

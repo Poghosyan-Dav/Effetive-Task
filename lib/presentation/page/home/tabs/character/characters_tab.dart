@@ -2,15 +2,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../domain/entities/character.dart';
-import '../../../../../features/core/constants/app_strings.dart';
-import '../../../../router/app_router.dart';
-import '../../../../widget/character_card_widget.dart';
-import '../../../../widget/error_retry_widget.dart';
-import '../../../../widget/loading_indicator.dart';
-import '../../../../widget/search_delegate.dart';
-import 'bloc/character_bloc.dart';
-import '../favorites/bloc/favorites_bloc.dart'; // Добавляем импорт
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/router/app_router.dart';
+import 'package:effective_mobile_task/presentation/widget/character_card_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/error_retry_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/loading_indicator.dart';
+import 'package:effective_mobile_task/presentation/widget/search_delegate.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/character/bloc/character_bloc.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/favorites/bloc/favorites_bloc.dart'; // Добавляем импорт
 
 @RoutePage()
 class CharactersScreen extends StatefulWidget {
@@ -47,7 +47,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
 
   void _onRefresh() {
     _searchController.clear();
-    context.read<CharactersBloc>().add(const CharactersEvent.refreshCharacters());
+    context.read<CharactersBloc>().add(
+      const CharactersEvent.refreshCharacters(),
+    );
   }
 
   @override
@@ -63,10 +65,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
       appBar: AppBar(
         title: Text(AppStrings.characters),
         actions: [
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: _showSearchDialog,
-          ),
+          IconButton(icon: Icon(Icons.search), onPressed: _showSearchDialog),
           IconButton(
             icon: Icon(Icons.settings),
             onPressed: () => context.router.push(const SettingsRoute()),
@@ -115,27 +114,22 @@ class _CharactersScreenState extends State<CharactersScreen> {
         isLoadingMore: state.isLoadingMore,
       ),
       error: (state) => state.characters.isEmpty
-          ? ErrorRetryWidget(
-        message: state.message,
-        onRetry: _loadInitialData,
-      )
+          ? ErrorRetryWidget(message: state.message, onRetry: _loadInitialData)
           : Column(
-        children: [
-          Expanded(child: _buildCharacterList(state.characters)),
-        ],
-      ),
+              children: [
+                Expanded(child: _buildCharacterList(state.characters)),
+              ],
+            ),
     );
   }
 
   Widget _buildCharacterList(
-      List<Character> characters, {
-        bool hasReachedMax = false,
-        bool isLoadingMore = false,
-      }) {
+    List<Character> characters, {
+    bool hasReachedMax = false,
+    bool isLoadingMore = false,
+  }) {
     if (characters.isEmpty) {
-      return Center(
-        child: Text(AppStrings.noCharactersFound),
-      );
+      return Center(child: Text(AppStrings.noCharactersFound));
     }
 
     return ListView.builder(
@@ -145,12 +139,15 @@ class _CharactersScreenState extends State<CharactersScreen> {
         if (index >= characters.length) {
           return isLoadingMore
               ? Padding(
-            padding: EdgeInsets.all(16.0),
-            child: Center(child: CircularProgressIndicator()),
-          )
+                  padding: EdgeInsets.all(16.0),
+                  child: Center(child: CircularProgressIndicator()),
+                )
               : SizedBox.shrink();
         }
-        return CharacterCard(character: characters[index],showStatusIndicator: true,);
+        return CharacterCard(
+          character: characters[index],
+          showStatusIndicator: true,
+        );
       },
     );
   }

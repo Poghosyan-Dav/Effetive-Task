@@ -12,7 +12,8 @@ part of 'character.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 Character _$CharacterFromJson(Map<String, dynamic> json) {
   return _Character.fromJson(json);
@@ -43,18 +44,19 @@ abstract class $CharacterCopyWith<$Res> {
   factory $CharacterCopyWith(Character value, $Res Function(Character) then) =
       _$CharacterCopyWithImpl<$Res, Character>;
   @useResult
-  $Res call(
-      {int id,
-      String name,
-      String status,
-      String species,
-      String? type,
-      String gender,
-      CharacterLocation origin,
-      CharacterLocation location,
-      String image,
-      List<String> episode,
-      DateTime created});
+  $Res call({
+    int id,
+    String name,
+    String status,
+    String species,
+    String? type,
+    String gender,
+    CharacterLocation origin,
+    CharacterLocation location,
+    String image,
+    List<String> episode,
+    DateTime created,
+  });
 
   $CharacterLocationCopyWith<$Res> get origin;
   $CharacterLocationCopyWith<$Res> get location;
@@ -85,52 +87,55 @@ class _$CharacterCopyWithImpl<$Res, $Val extends Character>
     Object? episode = null,
     Object? created = null,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      status: null == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as String,
-      species: null == species
-          ? _value.species
-          : species // ignore: cast_nullable_to_non_nullable
-              as String,
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: null == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String,
-      origin: null == origin
-          ? _value.origin
-          : origin // ignore: cast_nullable_to_non_nullable
-              as CharacterLocation,
-      location: null == location
-          ? _value.location
-          : location // ignore: cast_nullable_to_non_nullable
-              as CharacterLocation,
-      image: null == image
-          ? _value.image
-          : image // ignore: cast_nullable_to_non_nullable
-              as String,
-      episode: null == episode
-          ? _value.episode
-          : episode // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      created: null == created
-          ? _value.created
-          : created // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            species: null == species
+                ? _value.species
+                : species // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            gender: null == gender
+                ? _value.gender
+                : gender // ignore: cast_nullable_to_non_nullable
+                      as String,
+            origin: null == origin
+                ? _value.origin
+                : origin // ignore: cast_nullable_to_non_nullable
+                      as CharacterLocation,
+            location: null == location
+                ? _value.location
+                : location // ignore: cast_nullable_to_non_nullable
+                      as CharacterLocation,
+            image: null == image
+                ? _value.image
+                : image // ignore: cast_nullable_to_non_nullable
+                      as String,
+            episode: null == episode
+                ? _value.episode
+                : episode // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            created: null == created
+                ? _value.created
+                : created // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
   }
 
   @override
@@ -154,22 +159,24 @@ class _$CharacterCopyWithImpl<$Res, $Val extends Character>
 abstract class _$$CharacterImplCopyWith<$Res>
     implements $CharacterCopyWith<$Res> {
   factory _$$CharacterImplCopyWith(
-          _$CharacterImpl value, $Res Function(_$CharacterImpl) then) =
-      __$$CharacterImplCopyWithImpl<$Res>;
+    _$CharacterImpl value,
+    $Res Function(_$CharacterImpl) then,
+  ) = __$$CharacterImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String name,
-      String status,
-      String species,
-      String? type,
-      String gender,
-      CharacterLocation origin,
-      CharacterLocation location,
-      String image,
-      List<String> episode,
-      DateTime created});
+  $Res call({
+    int id,
+    String name,
+    String status,
+    String species,
+    String? type,
+    String gender,
+    CharacterLocation origin,
+    CharacterLocation location,
+    String image,
+    List<String> episode,
+    DateTime created,
+  });
 
   @override
   $CharacterLocationCopyWith<$Res> get origin;
@@ -182,8 +189,9 @@ class __$$CharacterImplCopyWithImpl<$Res>
     extends _$CharacterCopyWithImpl<$Res, _$CharacterImpl>
     implements _$$CharacterImplCopyWith<$Res> {
   __$$CharacterImplCopyWithImpl(
-      _$CharacterImpl _value, $Res Function(_$CharacterImpl) _then)
-      : super(_value, _then);
+    _$CharacterImpl _value,
+    $Res Function(_$CharacterImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -200,71 +208,73 @@ class __$$CharacterImplCopyWithImpl<$Res>
     Object? episode = null,
     Object? created = null,
   }) {
-    return _then(_$CharacterImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      status: null == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as String,
-      species: null == species
-          ? _value.species
-          : species // ignore: cast_nullable_to_non_nullable
-              as String,
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: null == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String,
-      origin: null == origin
-          ? _value.origin
-          : origin // ignore: cast_nullable_to_non_nullable
-              as CharacterLocation,
-      location: null == location
-          ? _value.location
-          : location // ignore: cast_nullable_to_non_nullable
-              as CharacterLocation,
-      image: null == image
-          ? _value.image
-          : image // ignore: cast_nullable_to_non_nullable
-              as String,
-      episode: null == episode
-          ? _value._episode
-          : episode // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      created: null == created
-          ? _value.created
-          : created // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
+    return _then(
+      _$CharacterImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        species: null == species
+            ? _value.species
+            : species // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        gender: null == gender
+            ? _value.gender
+            : gender // ignore: cast_nullable_to_non_nullable
+                  as String,
+        origin: null == origin
+            ? _value.origin
+            : origin // ignore: cast_nullable_to_non_nullable
+                  as CharacterLocation,
+        location: null == location
+            ? _value.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as CharacterLocation,
+        image: null == image
+            ? _value.image
+            : image // ignore: cast_nullable_to_non_nullable
+                  as String,
+        episode: null == episode
+            ? _value._episode
+            : episode // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        created: null == created
+            ? _value.created
+            : created // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$CharacterImpl implements _Character {
-  const _$CharacterImpl(
-      {required this.id,
-      required this.name,
-      required this.status,
-      required this.species,
-      this.type,
-      required this.gender,
-      required this.origin,
-      required this.location,
-      required this.image,
-      required final List<String> episode,
-      required this.created})
-      : _episode = episode;
+  const _$CharacterImpl({
+    required this.id,
+    required this.name,
+    required this.status,
+    required this.species,
+    this.type,
+    required this.gender,
+    required this.origin,
+    required this.location,
+    required this.image,
+    required final List<String> episode,
+    required this.created,
+  }) : _episode = episode;
 
   factory _$CharacterImpl.fromJson(Map<String, dynamic> json) =>
       _$$CharacterImplFromJson(json);
@@ -325,18 +335,19 @@ class _$CharacterImpl implements _Character {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      name,
-      status,
-      species,
-      type,
-      gender,
-      origin,
-      location,
-      image,
-      const DeepCollectionEquality().hash(_episode),
-      created);
+    runtimeType,
+    id,
+    name,
+    status,
+    species,
+    type,
+    gender,
+    origin,
+    location,
+    image,
+    const DeepCollectionEquality().hash(_episode),
+    created,
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -346,25 +357,24 @@ class _$CharacterImpl implements _Character {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CharacterImplToJson(
-      this,
-    );
+    return _$$CharacterImplToJson(this);
   }
 }
 
 abstract class _Character implements Character {
-  const factory _Character(
-      {required final int id,
-      required final String name,
-      required final String status,
-      required final String species,
-      final String? type,
-      required final String gender,
-      required final CharacterLocation origin,
-      required final CharacterLocation location,
-      required final String image,
-      required final List<String> episode,
-      required final DateTime created}) = _$CharacterImpl;
+  const factory _Character({
+    required final int id,
+    required final String name,
+    required final String status,
+    required final String species,
+    final String? type,
+    required final String gender,
+    required final CharacterLocation origin,
+    required final CharacterLocation location,
+    required final String image,
+    required final List<String> episode,
+    required final DateTime created,
+  }) = _$CharacterImpl;
 
   factory _Character.fromJson(Map<String, dynamic> json) =
       _$CharacterImpl.fromJson;
@@ -415,8 +425,9 @@ mixin _$CharacterLocation {
 /// @nodoc
 abstract class $CharacterLocationCopyWith<$Res> {
   factory $CharacterLocationCopyWith(
-          CharacterLocation value, $Res Function(CharacterLocation) then) =
-      _$CharacterLocationCopyWithImpl<$Res, CharacterLocation>;
+    CharacterLocation value,
+    $Res Function(CharacterLocation) then,
+  ) = _$CharacterLocationCopyWithImpl<$Res, CharacterLocation>;
   @useResult
   $Res call({String name, String url});
 }
@@ -433,29 +444,30 @@ class _$CharacterLocationCopyWithImpl<$Res, $Val extends CharacterLocation>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? name = null,
-    Object? url = null,
-  }) {
-    return _then(_value.copyWith(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      url: null == url
-          ? _value.url
-          : url // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  $Res call({Object? name = null, Object? url = null}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            url: null == url
+                ? _value.url
+                : url // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$CharacterLocationImplCopyWith<$Res>
     implements $CharacterLocationCopyWith<$Res> {
-  factory _$$CharacterLocationImplCopyWith(_$CharacterLocationImpl value,
-          $Res Function(_$CharacterLocationImpl) then) =
-      __$$CharacterLocationImplCopyWithImpl<$Res>;
+  factory _$$CharacterLocationImplCopyWith(
+    _$CharacterLocationImpl value,
+    $Res Function(_$CharacterLocationImpl) then,
+  ) = __$$CharacterLocationImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String name, String url});
@@ -465,26 +477,26 @@ abstract class _$$CharacterLocationImplCopyWith<$Res>
 class __$$CharacterLocationImplCopyWithImpl<$Res>
     extends _$CharacterLocationCopyWithImpl<$Res, _$CharacterLocationImpl>
     implements _$$CharacterLocationImplCopyWith<$Res> {
-  __$$CharacterLocationImplCopyWithImpl(_$CharacterLocationImpl _value,
-      $Res Function(_$CharacterLocationImpl) _then)
-      : super(_value, _then);
+  __$$CharacterLocationImplCopyWithImpl(
+    _$CharacterLocationImpl _value,
+    $Res Function(_$CharacterLocationImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? name = null,
-    Object? url = null,
-  }) {
-    return _then(_$CharacterLocationImpl(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      url: null == url
-          ? _value.url
-          : url // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? name = null, Object? url = null}) {
+    return _then(
+      _$CharacterLocationImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        url: null == url
+            ? _value.url
+            : url // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -524,20 +536,21 @@ class _$CharacterLocationImpl implements _CharacterLocation {
   @pragma('vm:prefer-inline')
   _$$CharacterLocationImplCopyWith<_$CharacterLocationImpl> get copyWith =>
       __$$CharacterLocationImplCopyWithImpl<_$CharacterLocationImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CharacterLocationImplToJson(
-      this,
-    );
+    return _$$CharacterLocationImplToJson(this);
   }
 }
 
 abstract class _CharacterLocation implements CharacterLocation {
-  const factory _CharacterLocation(
-      {required final String name,
-      required final String url}) = _$CharacterLocationImpl;
+  const factory _CharacterLocation({
+    required final String name,
+    required final String url,
+  }) = _$CharacterLocationImpl;
 
   factory _CharacterLocation.fromJson(Map<String, dynamic> json) =
       _$CharacterLocationImpl.fromJson;

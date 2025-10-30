@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
@@ -33,7 +33,7 @@ class EmptyStateWidget extends StatelessWidget {
             Icon(
               icon,
               size: iconSize,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
             ),
             SizedBox(height: spacing),
 
@@ -50,17 +50,14 @@ class EmptyStateWidget extends StatelessWidget {
             Text(
               subtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: spacing),
 
             if (actionText != null && onAction != null)
-              ElevatedButton(
-                onPressed: onAction,
-                child: Text(actionText!),
-              ),
+              ElevatedButton(onPressed: onAction, child: Text(actionText!)),
           ],
         ),
       ),
@@ -88,17 +85,15 @@ class NoFavoritesEmptyState extends StatelessWidget {
 class NoSearchResultsEmptyState extends StatelessWidget {
   final String searchQuery;
 
-  const NoSearchResultsEmptyState({
-    super.key,
-    required this.searchQuery,
-  });
+  const NoSearchResultsEmptyState({super.key, required this.searchQuery});
 
   @override
   Widget build(BuildContext context) {
     return EmptyStateWidget(
       icon: Icons.search_off,
       title: AppStrings.noResults,
-      subtitle: '${AppStrings.noMoreCharacters} "$searchQuery"\n${AppStrings.tryDifferentSearch}',
+      subtitle:
+          '${AppStrings.noMoreCharacters} "$searchQuery"\n${AppStrings.tryDifferentSearch}',
     );
   }
 }

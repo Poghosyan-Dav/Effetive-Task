@@ -1,12 +1,12 @@
-import '../../domain/entities/character.dart';
-import '../../domain/repo/datasource/favorites_local_data_source.dart';
-import '../../domain/repo/favorites_repository.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/favorites_local_data_source.dart';
+import 'package:effective_mobile_task/domain/repo/favorites_repository.dart';
 
 class FavoritesRepositoryImpl implements FavoritesRepository {
   final FavoritesLocalDataSource _localDataSource;
 
   FavoritesRepositoryImpl({required FavoritesLocalDataSource localDataSource})
-      : _localDataSource = localDataSource;
+    : _localDataSource = localDataSource;
 
   @override
   Future<List<Character>> getFavorites() async {

@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../domain/entities/app_settings.dart';
-import '../../domain/repo/datasource/settings_local_data_source.dart';
-import '../../features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/domain/entities/app_settings.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/settings_local_data_source.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 
 class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
   static const String _settingsKey = AppConstants.settingsKey;

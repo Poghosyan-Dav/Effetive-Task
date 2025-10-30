@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../../../domain/entities/character.dart';
-import '../../../../../../domain/repo/character_repository.dart';
-import '../../../../../../features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/character_repository.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 
 part 'character_event.dart';
 part 'character_state.dart';
@@ -17,9 +17,8 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
   String? _currentQuery;
 
   CharactersBloc({required CharacterRepository repository})
-      : _repository = repository,
-        super(const CharactersState.initial()) {
-
+    : _repository = repository,
+      super(const CharactersState.initial()) {
     // Register each event with its handler
     on<LoadCharacters>(_onLoadCharacters);
     on<LoadNextPage>(_onLoadNextPage);
@@ -28,9 +27,9 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
   }
 
   Future<void> _onLoadCharacters(
-      LoadCharacters event,
-      Emitter<CharactersState> emit,
-      ) async {
+    LoadCharacters event,
+    Emitter<CharactersState> emit,
+  ) async {
     emit(const CharactersState.loading(isFirstFetch: true));
 
     try {
@@ -39,14 +38,15 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
         query: _currentQuery,
       );
 
-
       if (emit.isDone) return;
 
-      emit(CharactersState.loaded(
-        characters: characters,
-        currentPage: 1,
-        hasReachedMax: characters.length < _charactersPerPage,
-      ));
+      emit(
+        CharactersState.loaded(
+          characters: characters,
+          currentPage: 1,
+          hasReachedMax: characters.length < _charactersPerPage,
+        ),
+      );
     } catch (error) {
       if (emit.isDone) return;
       emit(CharactersState.error(message: error.toString()));
@@ -54,9 +54,9 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
   }
 
   Future<void> _onLoadNextPage(
-      LoadNextPage event,
-      Emitter<CharactersState> emit,
-      ) async {
+    LoadNextPage event,
+    Emitter<CharactersState> emit,
+  ) async {
     final currentState = state;
     if (currentState is! CharactersLoaded ||
         currentState.isLoadingMore ||
@@ -78,33 +78,37 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
         emit(currentState.copyWith(hasReachedMax: true));
       } else {
         final allCharacters = [...currentState.characters, ...newCharacters];
-        emit(CharactersState.loaded(
-          characters: allCharacters,
-          currentPage: nextPage,
-          hasReachedMax: newCharacters.length < _charactersPerPage,
-          isLoadingMore: false,
-        ));
+        emit(
+          CharactersState.loaded(
+            characters: allCharacters,
+            currentPage: nextPage,
+            hasReachedMax: newCharacters.length < _charactersPerPage,
+            isLoadingMore: false,
+          ),
+        );
       }
     } catch (error) {
-      emit(CharactersState.error(
-        message: error.toString(),
-        characters: currentState.characters,
-      ));
+      emit(
+        CharactersState.error(
+          message: error.toString(),
+          characters: currentState.characters,
+        ),
+      );
     }
   }
 
   Future<void> _onRefreshCharacters(
-      RefreshCharacters event,
-      Emitter<CharactersState> emit,
-      ) async {
+    RefreshCharacters event,
+    Emitter<CharactersState> emit,
+  ) async {
     _currentQuery = null;
     await _onLoadCharacters(const LoadCharacters(), emit);
   }
 
   Future<void> _onSearchCharacters(
-      SearchCharacters event,
-      Emitter<CharactersState> emit,
-      ) async {
+    SearchCharacters event,
+    Emitter<CharactersState> emit,
+  ) async {
     _currentQuery = event.query.isNotEmpty ? event.query : null;
     await _onLoadCharacters(const LoadCharacters(), emit);
   }

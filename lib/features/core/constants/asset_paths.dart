@@ -1,5 +1,6 @@
 /// Asset Paths Constants
 /// All asset paths used in the app should be defined here
+library;
 
 class AssetPaths {
   // Images

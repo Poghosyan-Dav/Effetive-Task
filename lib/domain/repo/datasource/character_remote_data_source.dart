@@ -1,4 +1,3 @@
-
 import 'package:effective_mobile_task/domain/entities/character.dart';
 
 abstract class CharacterRemoteDataSource {

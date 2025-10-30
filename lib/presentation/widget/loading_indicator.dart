@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
 
 class LoadingIndicator extends StatelessWidget {
   final String? message;
   final double size;
 
-  const LoadingIndicator({
-    super.key,
-    this.message,
-    this.size = 32,
-  });
+  const LoadingIndicator({super.key, this.message, this.size = 32});
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +26,7 @@ class LoadingIndicator extends StatelessWidget {
           ),
           if (message != null) ...[
             const SizedBox(height: 16),
-            Text(
-              message!,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            Text(message!, style: Theme.of(context).textTheme.bodyMedium),
           ],
         ],
       ),
@@ -47,10 +40,7 @@ class PageLoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const LoadingIndicator(
-      message: AppStrings.loading,
-      size: 48,
-    );
+    return const LoadingIndicator(message: AppStrings.loading, size: 48);
   }
 }
 
@@ -61,9 +51,7 @@ class NextPageLoadingIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.all(16),
-      child: Center(
-        child: LoadingIndicator(size: 24),
-      ),
+      child: Center(child: LoadingIndicator(size: 24)),
     );
   }
 }

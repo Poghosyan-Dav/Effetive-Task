@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../../domain/entities/character.dart';
-import '../../features/core/constants/app_constants.dart';
-import '../../features/core/constants/app_strings.dart';
-import '../page/home/tabs/character/bloc/character_bloc.dart';
-import 'character_card_widget.dart';
-import 'error_retry_widget.dart';
-import 'loading_indicator.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/character/bloc/character_bloc.dart';
+import 'package:effective_mobile_task/presentation/widget/character_card_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/error_retry_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/loading_indicator.dart';
 
 class CharacterSearchDelegate extends SearchDelegate<String> {
   final CharactersBloc bloc;
   final List<Character> initialCharacters;
 
-  CharacterSearchDelegate({required this.bloc, required this.initialCharacters});
+  CharacterSearchDelegate({
+    required this.bloc,
+    required this.initialCharacters,
+  });
 
   @override
   List<Widget>? buildActions(BuildContext context) {
@@ -24,7 +27,6 @@ class CharacterSearchDelegate extends SearchDelegate<String> {
           query = '';
           showSuggestions(context);
           bloc.add(CharactersEvent.refreshCharacters());
-
         },
       ),
     ];
@@ -37,7 +39,6 @@ class CharacterSearchDelegate extends SearchDelegate<String> {
       onPressed: () {
         close(context, '');
         bloc.add(CharactersEvent.refreshCharacters());
-
       },
     );
   }
@@ -49,9 +50,7 @@ class CharacterSearchDelegate extends SearchDelegate<String> {
     }
 
     if (query.length < AppConstants.minSearchLength) {
-      return Center(
-        child: Text(AppStrings.minSearchLengthMessage),
-      );
+      return Center(child: Text(AppStrings.minSearchLengthMessage));
     }
 
     bloc.add(CharactersEvent.searchCharacters(query));
@@ -59,16 +58,18 @@ class CharacterSearchDelegate extends SearchDelegate<String> {
     return BlocBuilder<CharactersBloc, CharactersState>(
       builder: (context, state) {
         return state.map(
-          initial: (state) => _buildSearchPlaceholder(AppStrings.searchCharacters),
+          initial: (state) =>
+              _buildSearchPlaceholder(AppStrings.searchCharacters),
           loading: (state) => state.isFirstFetch
               ? const LoadingIndicator()
               : _buildResults(state.characters),
           loaded: (state) => _buildResults(state.characters),
           error: (state) => state.characters.isEmpty
               ? ErrorRetryWidget(
-            message: state.message,
-            onRetry: () => bloc.add(CharactersEvent.searchCharacters(query)),
-          )
+                  message: state.message,
+                  onRetry: () =>
+                      bloc.add(CharactersEvent.searchCharacters(query)),
+                )
               : _buildResults(state.characters),
         );
       },
@@ -103,10 +104,7 @@ class CharacterSearchDelegate extends SearchDelegate<String> {
 
   Widget _buildSearchPlaceholder(String text) {
     return Center(
-      child: Text(
-        text,
-        style: TextStyle(color: Colors.grey, fontSize: 16),
-      ),
+      child: Text(text, style: TextStyle(color: Colors.grey, fontSize: 16)),
     );
   }
 }

@@ -2,9 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../../domain/entities/character.dart';
-import '../../../../../../features/core/constants/app_strings.dart';
-import '../../favorites/bloc/favorites_bloc.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/favorites/bloc/favorites_bloc.dart';
 
 @RoutePage()
 class CharacterDetailsScreen extends StatefulWidget {
@@ -26,7 +26,9 @@ class _CharacterDetailsScreenState extends State<CharacterDetailsScreen> {
         actions: [
           BlocBuilder<FavoritesBloc, FavoritesState>(
             builder: (context, state) {
-              final isFavorite = state.favorites.any((c) => c.id == character.id);
+              final isFavorite = state.favorites.any(
+                (c) => c.id == character.id,
+              );
 
               return IconButton(
                 icon: Icon(
@@ -70,10 +72,7 @@ class _CharacterDetailsScreenState extends State<CharacterDetailsScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '$label: ',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
+          Text('$label: ', style: TextStyle(fontWeight: FontWeight.bold)),
           Expanded(child: Text(value)),
         ],
       ),
@@ -82,9 +81,13 @@ class _CharacterDetailsScreenState extends State<CharacterDetailsScreen> {
 
   void _toggleFavorite(Character character, bool isFavorite) {
     if (isFavorite) {
-      context.read<FavoritesBloc>().add(FavoritesEvent.removeFromFavorites(character));
+      context.read<FavoritesBloc>().add(
+        FavoritesEvent.removeFromFavorites(character),
+      );
     } else {
-      context.read<FavoritesBloc>().add(FavoritesEvent.addToFavorites(character));
+      context.read<FavoritesBloc>().add(
+        FavoritesEvent.addToFavorites(character),
+      );
     }
   }
 }

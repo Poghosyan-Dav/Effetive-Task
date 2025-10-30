@@ -6,8 +6,8 @@ import 'package:effective_mobile_task/presentation/widget/connectivity_banner.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'features/connectivity/bloc/connectivity_bloc.dart';
-import 'injection_container.dart' as di;
+import 'package:effective_mobile_task/features/connectivity/bloc/connectivity_bloc.dart';
+import 'package:effective_mobile_task/injection_container.dart' as di;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,9 +23,9 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: di.sl.get<AppBloc>()),
-        BlocProvider(create: (context) => di.sl.get<CharactersBloc>()),
-        BlocProvider(create: (context) => di.sl.get<FavoritesBloc>()),
-        BlocProvider.value(value: di.sl<ConnectivityBloc>()),
+        BlocProvider.value(value: di.sl.get<CharactersBloc>()),
+        BlocProvider.value(value: di.sl.get<FavoritesBloc>()),
+        BlocProvider.value(value: di.sl.get<ConnectivityBloc>()),
       ],
       child: BlocBuilder<AppBloc, AppState>(
         builder: (context, state) {
@@ -47,11 +47,9 @@ class MyApp extends StatelessWidget {
                   return Stack(
                     children: [
                       child!,
-                      if (connectivityState is ConnectivityDisconnected ||
-                          connectivityState is ConnectivityError ||
-                          connectivityState is ConnectivityChecking)
+                      if (connectivityState is! ConnectivityConnected)
                         Positioned(
-                          bottom: MediaQuery.of(context).padding.bottom,
+                          top: 0,
                           left: 0,
                           right: 0,
                           child: const ConnectivityBanner(),

@@ -1,4 +1,4 @@
-import '../entities/character.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
 
 abstract class FavoritesRepository {
   Future<List<Character>> getFavorites();

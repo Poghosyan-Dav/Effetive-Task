@@ -1,6 +1,5 @@
 part of 'character_bloc.dart';
 
-
 @freezed
 class CharactersState with _$CharactersState {
   const CharactersState._();

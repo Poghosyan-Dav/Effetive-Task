@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../domain/entities/character.dart';
-import '../../domain/repo/datasource/character_local_data_source.dart';
-import '../../features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/datasource/character_local_data_source.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 
 class CharacterLocalDataSourceImpl implements CharacterLocalDataSource {
   static const String _cachedCharactersKey = AppConstants.cachedCharactersKey;
@@ -35,7 +35,11 @@ class CharacterLocalDataSourceImpl implements CharacterLocalDataSource {
   @override
   Future<Character?> getCharacterById(int id) async {
     final characters = await getCachedCharacters();
-    return characters.firstWhere((char) => char.id == id, orElse: () => Character.empty() );
+    try {
+      return characters.firstWhere((char) => char.id == id);
+    } catch (e) {
+      return null;
+    }
   }
 
   @override

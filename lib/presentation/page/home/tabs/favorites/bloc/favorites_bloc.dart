@@ -1,9 +1,9 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../../../domain/entities/character.dart';
-import '../../../../../../domain/repo/favorites_repository.dart';
-import '../../../../../../features/core/constants/app_constants.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/domain/repo/favorites_repository.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart';
 
 part 'favorites_event.dart';
 part 'favorites_state.dart';
@@ -13,7 +13,8 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   final FavoritesRepository favoritesRepository;
   String _sortBy = AppConstants.defaultSortBy;
 
-  FavoritesBloc({required this.favoritesRepository}) : super(const FavoritesState.initial()) {
+  FavoritesBloc({required this.favoritesRepository})
+    : super(const FavoritesState.initial()) {
     on<LoadFavorites>(_onLoadFavorites);
     on<AddToFavorites>(_onAddToFavorites);
     on<RemoveFromFavorites>(_onRemoveFromFavorites);
@@ -22,28 +23,25 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   }
 
   Future<void> _onLoadFavorites(
-      LoadFavorites event,
-      Emitter<FavoritesState> emit,
-      ) async {
+    LoadFavorites event,
+    Emitter<FavoritesState> emit,
+  ) async {
     try {
       emit(const FavoritesState.loading());
 
       final favorites = await favoritesRepository.getFavorites();
       final sortedFavorites = _sortFavorites(favorites, _sortBy);
 
-      emit(FavoritesState.loaded(
-        favorites: sortedFavorites,
-        sortBy: _sortBy,
-      ));
+      emit(FavoritesState.loaded(favorites: sortedFavorites, sortBy: _sortBy));
     } catch (error) {
       emit(FavoritesState.error(message: error.toString()));
     }
   }
 
   Future<void> _onAddToFavorites(
-      AddToFavorites event,
-      Emitter<FavoritesState> emit,
-      ) async {
+    AddToFavorites event,
+    Emitter<FavoritesState> emit,
+  ) async {
     final currentState = state;
     if (currentState is! FavoritesLoaded) return;
 
@@ -54,17 +52,19 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
 
       emit(currentState.copyWith(favorites: sortedFavorites));
     } catch (error) {
-      emit(FavoritesState.error(
-        message: error.toString(),
-        favorites: currentState.favorites,
-      ));
+      emit(
+        FavoritesState.error(
+          message: error.toString(),
+          favorites: currentState.favorites,
+        ),
+      );
     }
   }
 
   Future<void> _onRemoveFromFavorites(
-      RemoveFromFavorites event,
-      Emitter<FavoritesState> emit,
-      ) async {
+    RemoveFromFavorites event,
+    Emitter<FavoritesState> emit,
+  ) async {
     final currentState = state;
     if (currentState is! FavoritesLoaded) return;
 
@@ -78,17 +78,19 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
 
       emit(currentState.copyWith(favorites: sortedFavorites));
     } catch (error) {
-      emit(FavoritesState.error(
-        message: error.toString(),
-        favorites: currentState.favorites,
-      ));
+      emit(
+        FavoritesState.error(
+          message: error.toString(),
+          favorites: currentState.favorites,
+        ),
+      );
     }
   }
 
   Future<void> _onSortFavorites(
-      SortFavorites event,
-      Emitter<FavoritesState> emit,
-      ) async {
+    SortFavorites event,
+    Emitter<FavoritesState> emit,
+  ) async {
     final currentState = state;
     if (currentState is! FavoritesLoaded) return;
 
@@ -99,9 +101,9 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   }
 
   Future<void> _onClearFavorites(
-      ClearFavorites event,
-      Emitter<FavoritesState> emit,
-      ) async {
+    ClearFavorites event,
+    Emitter<FavoritesState> emit,
+  ) async {
     try {
       await favoritesRepository.clearFavorites();
       emit(const FavoritesState.loaded(favorites: []));

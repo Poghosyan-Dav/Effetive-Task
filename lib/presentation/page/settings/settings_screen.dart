@@ -1,9 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
-import '../../../features/core/constants/app_strings.dart';
-import '../../widget/theme_switch_widget.dart';
-
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/widget/theme_switch_widget.dart';
 
 @RoutePage()
 class SettingsScreen extends StatelessWidget {
@@ -12,13 +11,11 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(AppStrings.settings),
-      ),
+      appBar: AppBar(title: const Text(AppStrings.settings)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-           ThemeSwitchWidget(),
+          ThemeSwitchWidget(),
           const ListTile(
             leading: Icon(Icons.language),
             title: Text(AppStrings.language),

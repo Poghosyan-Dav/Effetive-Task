@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
 
 class ErrorRetryWidget extends StatelessWidget {
   final String message;
@@ -22,11 +22,7 @@ class ErrorRetryWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 48,
-              color: Colors.red,
-            ),
+            const Icon(Icons.error_outline, size: 48, color: Colors.red),
             const SizedBox(height: 16),
             Text(
               AppStrings.error,
@@ -39,10 +35,7 @@ class ErrorRetryWidget extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: onRetry,
-              child: Text(retryText!),
-            ),
+            ElevatedButton(onPressed: onRetry, child: Text(retryText!)),
           ],
         ),
       ),

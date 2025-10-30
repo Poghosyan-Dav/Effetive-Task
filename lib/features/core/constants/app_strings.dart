@@ -1,4 +1,3 @@
-
 class AppStrings {
   // App
   static const String appName = 'Rick and Morty';
@@ -8,7 +7,6 @@ class AppStrings {
 
   static const String appLanguage = 'English';
   static const String loadingTheUniverse = 'Loading the universe...';
-
 
   // Common
   static const String loading = 'Loading...';
@@ -40,8 +38,6 @@ class AppStrings {
   static const String human = 'Human';
   static const String alien = 'Alien';
 
-
-
   // Gender types
   static const String genderMale = 'Male';
   static const String genderFemale = 'Female';
@@ -58,7 +54,8 @@ class AppStrings {
   static const String clearFavorites = 'Clear favorites';
   static const String clear = 'Clear';
   static const String clearFavoritesConfirm = 'Clear all favorites?';
-  static const String clearFavoritesMessage = 'All characters will be removed from favorites.';
+  static const String clearFavoritesMessage =
+      'All characters will be removed from favorites.';
   static const String exploreCharacters = 'Explore characters';
 
   // Sort options

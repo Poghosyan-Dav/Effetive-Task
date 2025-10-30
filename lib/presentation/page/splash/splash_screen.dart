@@ -1,9 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../features/core/constants/app_strings.dart';
-import '../../router/app_router.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/router/app_router.dart';
 
 @RoutePage()
 class SplashScreen extends StatefulWidget {
@@ -21,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _initializeApp() {
-   context.router.replace(const HomeRoute());
+    context.router.replace(const HomeRoute());
   }
 
   @override
@@ -34,10 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF1A1C29),
-              Color(0xFF0B0E21),
-            ],
+            colors: [Color(0xFF1A1C29), Color(0xFF0B0E21)],
           ),
         ),
         child: Column(
@@ -55,10 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 20),
             const Text(
               AppStrings.loadingTheUniverse,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 16),
             ),
           ],
         ),

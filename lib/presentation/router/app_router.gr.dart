@@ -19,10 +19,7 @@ abstract class _$AppRouter extends RootStackRouter {
       final args = routeData.argsAs<CharacterDetailsRouteArgs>();
       return AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: CharacterDetailsScreen(
-          key: args.key,
-          character: args.character,
-        ),
+        child: CharacterDetailsScreen(key: args.key, character: args.character),
       );
     },
     CharactersRoute.name: (routeData) {
@@ -66,13 +63,10 @@ class CharacterDetailsRoute extends PageRouteInfo<CharacterDetailsRouteArgs> {
     required Character character,
     List<PageRouteInfo>? children,
   }) : super(
-          CharacterDetailsRoute.name,
-          args: CharacterDetailsRouteArgs(
-            key: key,
-            character: character,
-          ),
-          initialChildren: children,
-        );
+         CharacterDetailsRoute.name,
+         args: CharacterDetailsRouteArgs(key: key, character: character),
+         initialChildren: children,
+       );
 
   static const String name = 'CharacterDetailsRoute';
 
@@ -81,10 +75,7 @@ class CharacterDetailsRoute extends PageRouteInfo<CharacterDetailsRouteArgs> {
 }
 
 class CharacterDetailsRouteArgs {
-  const CharacterDetailsRouteArgs({
-    this.key,
-    required this.character,
-  });
+  const CharacterDetailsRouteArgs({this.key, required this.character});
 
   final Key? key;
 
@@ -100,10 +91,7 @@ class CharacterDetailsRouteArgs {
 /// [CharactersScreen]
 class CharactersRoute extends PageRouteInfo<void> {
   const CharactersRoute({List<PageRouteInfo>? children})
-      : super(
-          CharactersRoute.name,
-          initialChildren: children,
-        );
+    : super(CharactersRoute.name, initialChildren: children);
 
   static const String name = 'CharactersRoute';
 
@@ -114,10 +102,7 @@ class CharactersRoute extends PageRouteInfo<void> {
 /// [FavoritesScreen]
 class FavoritesRoute extends PageRouteInfo<void> {
   const FavoritesRoute({List<PageRouteInfo>? children})
-      : super(
-          FavoritesRoute.name,
-          initialChildren: children,
-        );
+    : super(FavoritesRoute.name, initialChildren: children);
 
   static const String name = 'FavoritesRoute';
 
@@ -128,10 +113,7 @@ class FavoritesRoute extends PageRouteInfo<void> {
 /// [HomeScreen]
 class HomeRoute extends PageRouteInfo<void> {
   const HomeRoute({List<PageRouteInfo>? children})
-      : super(
-          HomeRoute.name,
-          initialChildren: children,
-        );
+    : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
@@ -142,10 +124,7 @@ class HomeRoute extends PageRouteInfo<void> {
 /// [SettingsScreen]
 class SettingsRoute extends PageRouteInfo<void> {
   const SettingsRoute({List<PageRouteInfo>? children})
-      : super(
-          SettingsRoute.name,
-          initialChildren: children,
-        );
+    : super(SettingsRoute.name, initialChildren: children);
 
   static const String name = 'SettingsRoute';
 
@@ -156,10 +135,7 @@ class SettingsRoute extends PageRouteInfo<void> {
 /// [SplashScreen]
 class SplashRoute extends PageRouteInfo<void> {
   const SplashRoute({List<PageRouteInfo>? children})
-      : super(
-          SplashRoute.name,
-          initialChildren: children,
-        );
+    : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 

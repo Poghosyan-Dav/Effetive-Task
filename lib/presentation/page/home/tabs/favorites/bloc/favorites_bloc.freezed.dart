@@ -12,7 +12,8 @@ part of 'favorites_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$FavoritesEvent {
@@ -23,8 +24,7 @@ mixin _$FavoritesEvent {
     required TResult Function(Character character) removeFromFavorites,
     required TResult Function(String by) sortFavorites,
     required TResult Function() clearFavorites,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loadFavorites,
@@ -32,8 +32,7 @@ mixin _$FavoritesEvent {
     TResult? Function(Character character)? removeFromFavorites,
     TResult? Function(String by)? sortFavorites,
     TResult? Function()? clearFavorites,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loadFavorites,
@@ -42,8 +41,7 @@ mixin _$FavoritesEvent {
     TResult Function(String by)? sortFavorites,
     TResult Function()? clearFavorites,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoadFavorites value) loadFavorites,
@@ -51,8 +49,7 @@ mixin _$FavoritesEvent {
     required TResult Function(RemoveFromFavorites value) removeFromFavorites,
     required TResult Function(SortFavorites value) sortFavorites,
     required TResult Function(ClearFavorites value) clearFavorites,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoadFavorites value)? loadFavorites,
@@ -60,8 +57,7 @@ mixin _$FavoritesEvent {
     TResult? Function(RemoveFromFavorites value)? removeFromFavorites,
     TResult? Function(SortFavorites value)? sortFavorites,
     TResult? Function(ClearFavorites value)? clearFavorites,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoadFavorites value)? loadFavorites,
@@ -70,15 +66,15 @@ mixin _$FavoritesEvent {
     TResult Function(SortFavorites value)? sortFavorites,
     TResult Function(ClearFavorites value)? clearFavorites,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $FavoritesEventCopyWith<$Res> {
   factory $FavoritesEventCopyWith(
-          FavoritesEvent value, $Res Function(FavoritesEvent) then) =
-      _$FavoritesEventCopyWithImpl<$Res, FavoritesEvent>;
+    FavoritesEvent value,
+    $Res Function(FavoritesEvent) then,
+  ) = _$FavoritesEventCopyWithImpl<$Res, FavoritesEvent>;
 }
 
 /// @nodoc
@@ -95,8 +91,9 @@ class _$FavoritesEventCopyWithImpl<$Res, $Val extends FavoritesEvent>
 /// @nodoc
 abstract class _$$LoadFavoritesImplCopyWith<$Res> {
   factory _$$LoadFavoritesImplCopyWith(
-          _$LoadFavoritesImpl value, $Res Function(_$LoadFavoritesImpl) then) =
-      __$$LoadFavoritesImplCopyWithImpl<$Res>;
+    _$LoadFavoritesImpl value,
+    $Res Function(_$LoadFavoritesImpl) then,
+  ) = __$$LoadFavoritesImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -104,8 +101,9 @@ class __$$LoadFavoritesImplCopyWithImpl<$Res>
     extends _$FavoritesEventCopyWithImpl<$Res, _$LoadFavoritesImpl>
     implements _$$LoadFavoritesImplCopyWith<$Res> {
   __$$LoadFavoritesImplCopyWithImpl(
-      _$LoadFavoritesImpl _value, $Res Function(_$LoadFavoritesImpl) _then)
-      : super(_value, _then);
+    _$LoadFavoritesImpl _value,
+    $Res Function(_$LoadFavoritesImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -214,9 +212,10 @@ abstract class LoadFavorites implements FavoritesEvent {
 
 /// @nodoc
 abstract class _$$AddToFavoritesImplCopyWith<$Res> {
-  factory _$$AddToFavoritesImplCopyWith(_$AddToFavoritesImpl value,
-          $Res Function(_$AddToFavoritesImpl) then) =
-      __$$AddToFavoritesImplCopyWithImpl<$Res>;
+  factory _$$AddToFavoritesImplCopyWith(
+    _$AddToFavoritesImpl value,
+    $Res Function(_$AddToFavoritesImpl) then,
+  ) = __$$AddToFavoritesImplCopyWithImpl<$Res>;
   @useResult
   $Res call({Character character});
 
@@ -228,20 +227,21 @@ class __$$AddToFavoritesImplCopyWithImpl<$Res>
     extends _$FavoritesEventCopyWithImpl<$Res, _$AddToFavoritesImpl>
     implements _$$AddToFavoritesImplCopyWith<$Res> {
   __$$AddToFavoritesImplCopyWithImpl(
-      _$AddToFavoritesImpl _value, $Res Function(_$AddToFavoritesImpl) _then)
-      : super(_value, _then);
+    _$AddToFavoritesImpl _value,
+    $Res Function(_$AddToFavoritesImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? character = null,
-  }) {
-    return _then(_$AddToFavoritesImpl(
-      null == character
-          ? _value.character
-          : character // ignore: cast_nullable_to_non_nullable
-              as Character,
-    ));
+  $Res call({Object? character = null}) {
+    return _then(
+      _$AddToFavoritesImpl(
+        null == character
+            ? _value.character
+            : character // ignore: cast_nullable_to_non_nullable
+                  as Character,
+      ),
+    );
   }
 
   @override
@@ -283,7 +283,9 @@ class _$AddToFavoritesImpl implements AddToFavorites {
   @pragma('vm:prefer-inline')
   _$$AddToFavoritesImplCopyWith<_$AddToFavoritesImpl> get copyWith =>
       __$$AddToFavoritesImplCopyWithImpl<_$AddToFavoritesImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -378,9 +380,10 @@ abstract class AddToFavorites implements FavoritesEvent {
 
 /// @nodoc
 abstract class _$$RemoveFromFavoritesImplCopyWith<$Res> {
-  factory _$$RemoveFromFavoritesImplCopyWith(_$RemoveFromFavoritesImpl value,
-          $Res Function(_$RemoveFromFavoritesImpl) then) =
-      __$$RemoveFromFavoritesImplCopyWithImpl<$Res>;
+  factory _$$RemoveFromFavoritesImplCopyWith(
+    _$RemoveFromFavoritesImpl value,
+    $Res Function(_$RemoveFromFavoritesImpl) then,
+  ) = __$$RemoveFromFavoritesImplCopyWithImpl<$Res>;
   @useResult
   $Res call({Character character});
 
@@ -391,21 +394,22 @@ abstract class _$$RemoveFromFavoritesImplCopyWith<$Res> {
 class __$$RemoveFromFavoritesImplCopyWithImpl<$Res>
     extends _$FavoritesEventCopyWithImpl<$Res, _$RemoveFromFavoritesImpl>
     implements _$$RemoveFromFavoritesImplCopyWith<$Res> {
-  __$$RemoveFromFavoritesImplCopyWithImpl(_$RemoveFromFavoritesImpl _value,
-      $Res Function(_$RemoveFromFavoritesImpl) _then)
-      : super(_value, _then);
+  __$$RemoveFromFavoritesImplCopyWithImpl(
+    _$RemoveFromFavoritesImpl _value,
+    $Res Function(_$RemoveFromFavoritesImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? character = null,
-  }) {
-    return _then(_$RemoveFromFavoritesImpl(
-      null == character
-          ? _value.character
-          : character // ignore: cast_nullable_to_non_nullable
-              as Character,
-    ));
+  $Res call({Object? character = null}) {
+    return _then(
+      _$RemoveFromFavoritesImpl(
+        null == character
+            ? _value.character
+            : character // ignore: cast_nullable_to_non_nullable
+                  as Character,
+      ),
+    );
   }
 
   @override
@@ -447,7 +451,9 @@ class _$RemoveFromFavoritesImpl implements RemoveFromFavorites {
   @pragma('vm:prefer-inline')
   _$$RemoveFromFavoritesImplCopyWith<_$RemoveFromFavoritesImpl> get copyWith =>
       __$$RemoveFromFavoritesImplCopyWithImpl<_$RemoveFromFavoritesImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -543,8 +549,9 @@ abstract class RemoveFromFavorites implements FavoritesEvent {
 /// @nodoc
 abstract class _$$SortFavoritesImplCopyWith<$Res> {
   factory _$$SortFavoritesImplCopyWith(
-          _$SortFavoritesImpl value, $Res Function(_$SortFavoritesImpl) then) =
-      __$$SortFavoritesImplCopyWithImpl<$Res>;
+    _$SortFavoritesImpl value,
+    $Res Function(_$SortFavoritesImpl) then,
+  ) = __$$SortFavoritesImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String by});
 }
@@ -554,20 +561,21 @@ class __$$SortFavoritesImplCopyWithImpl<$Res>
     extends _$FavoritesEventCopyWithImpl<$Res, _$SortFavoritesImpl>
     implements _$$SortFavoritesImplCopyWith<$Res> {
   __$$SortFavoritesImplCopyWithImpl(
-      _$SortFavoritesImpl _value, $Res Function(_$SortFavoritesImpl) _then)
-      : super(_value, _then);
+    _$SortFavoritesImpl _value,
+    $Res Function(_$SortFavoritesImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? by = null,
-  }) {
-    return _then(_$SortFavoritesImpl(
-      by: null == by
-          ? _value.by
-          : by // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? by = null}) {
+    return _then(
+      _$SortFavoritesImpl(
+        by: null == by
+            ? _value.by
+            : by // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -693,9 +701,10 @@ abstract class SortFavorites implements FavoritesEvent {
 
 /// @nodoc
 abstract class _$$ClearFavoritesImplCopyWith<$Res> {
-  factory _$$ClearFavoritesImplCopyWith(_$ClearFavoritesImpl value,
-          $Res Function(_$ClearFavoritesImpl) then) =
-      __$$ClearFavoritesImplCopyWithImpl<$Res>;
+  factory _$$ClearFavoritesImplCopyWith(
+    _$ClearFavoritesImpl value,
+    $Res Function(_$ClearFavoritesImpl) then,
+  ) = __$$ClearFavoritesImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -703,8 +712,9 @@ class __$$ClearFavoritesImplCopyWithImpl<$Res>
     extends _$FavoritesEventCopyWithImpl<$Res, _$ClearFavoritesImpl>
     implements _$$ClearFavoritesImplCopyWith<$Res> {
   __$$ClearFavoritesImplCopyWithImpl(
-      _$ClearFavoritesImpl _value, $Res Function(_$ClearFavoritesImpl) _then)
-      : super(_value, _then);
+    _$ClearFavoritesImpl _value,
+    $Res Function(_$ClearFavoritesImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -821,45 +831,43 @@ mixin _$FavoritesState {
     required TResult Function(List<Character> favorites, String sortBy) loading,
     required TResult Function(List<Character> favorites, String sortBy) loaded,
     required TResult Function(
-            String message, List<Character> favorites, String sortBy)
-        error,
-  }) =>
-      throw _privateConstructorUsedError;
+      String message,
+      List<Character> favorites,
+      String sortBy,
+    )
+    error,
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<Character> favorites, String sortBy)? initial,
     TResult? Function(List<Character> favorites, String sortBy)? loading,
     TResult? Function(List<Character> favorites, String sortBy)? loaded,
     TResult? Function(String message, List<Character> favorites, String sortBy)?
-        error,
-  }) =>
-      throw _privateConstructorUsedError;
+    error,
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<Character> favorites, String sortBy)? initial,
     TResult Function(List<Character> favorites, String sortBy)? loading,
     TResult Function(List<Character> favorites, String sortBy)? loaded,
     TResult Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(FavoritesInitial value) initial,
     required TResult Function(FavoritesLoading value) loading,
     required TResult Function(FavoritesLoaded value) loaded,
     required TResult Function(FavoritesError value) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(FavoritesInitial value)? initial,
     TResult? Function(FavoritesLoading value)? loading,
     TResult? Function(FavoritesLoaded value)? loaded,
     TResult? Function(FavoritesError value)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(FavoritesInitial value)? initial,
@@ -867,8 +875,7 @@ mixin _$FavoritesState {
     TResult Function(FavoritesLoaded value)? loaded,
     TResult Function(FavoritesError value)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $FavoritesStateCopyWith<FavoritesState> get copyWith =>
@@ -878,8 +885,9 @@ mixin _$FavoritesState {
 /// @nodoc
 abstract class $FavoritesStateCopyWith<$Res> {
   factory $FavoritesStateCopyWith(
-          FavoritesState value, $Res Function(FavoritesState) then) =
-      _$FavoritesStateCopyWithImpl<$Res, FavoritesState>;
+    FavoritesState value,
+    $Res Function(FavoritesState) then,
+  ) = _$FavoritesStateCopyWithImpl<$Res, FavoritesState>;
   @useResult
   $Res call({List<Character> favorites, String sortBy});
 }
@@ -896,29 +904,30 @@ class _$FavoritesStateCopyWithImpl<$Res, $Val extends FavoritesState>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? favorites = null,
-    Object? sortBy = null,
-  }) {
-    return _then(_value.copyWith(
-      favorites: null == favorites
-          ? _value.favorites
-          : favorites // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      sortBy: null == sortBy
-          ? _value.sortBy
-          : sortBy // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  $Res call({Object? favorites = null, Object? sortBy = null}) {
+    return _then(
+      _value.copyWith(
+            favorites: null == favorites
+                ? _value.favorites
+                : favorites // ignore: cast_nullable_to_non_nullable
+                      as List<Character>,
+            sortBy: null == sortBy
+                ? _value.sortBy
+                : sortBy // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$FavoritesInitialImplCopyWith<$Res>
     implements $FavoritesStateCopyWith<$Res> {
-  factory _$$FavoritesInitialImplCopyWith(_$FavoritesInitialImpl value,
-          $Res Function(_$FavoritesInitialImpl) then) =
-      __$$FavoritesInitialImplCopyWithImpl<$Res>;
+  factory _$$FavoritesInitialImplCopyWith(
+    _$FavoritesInitialImpl value,
+    $Res Function(_$FavoritesInitialImpl) then,
+  ) = __$$FavoritesInitialImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Character> favorites, String sortBy});
@@ -928,36 +937,37 @@ abstract class _$$FavoritesInitialImplCopyWith<$Res>
 class __$$FavoritesInitialImplCopyWithImpl<$Res>
     extends _$FavoritesStateCopyWithImpl<$Res, _$FavoritesInitialImpl>
     implements _$$FavoritesInitialImplCopyWith<$Res> {
-  __$$FavoritesInitialImplCopyWithImpl(_$FavoritesInitialImpl _value,
-      $Res Function(_$FavoritesInitialImpl) _then)
-      : super(_value, _then);
+  __$$FavoritesInitialImplCopyWithImpl(
+    _$FavoritesInitialImpl _value,
+    $Res Function(_$FavoritesInitialImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? favorites = null,
-    Object? sortBy = null,
-  }) {
-    return _then(_$FavoritesInitialImpl(
-      favorites: null == favorites
-          ? _value._favorites
-          : favorites // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      sortBy: null == sortBy
-          ? _value.sortBy
-          : sortBy // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? favorites = null, Object? sortBy = null}) {
+    return _then(
+      _$FavoritesInitialImpl(
+        favorites: null == favorites
+            ? _value._favorites
+            : favorites // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        sortBy: null == sortBy
+            ? _value.sortBy
+            : sortBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$FavoritesInitialImpl extends FavoritesInitial {
-  const _$FavoritesInitialImpl(
-      {final List<Character> favorites = const [], this.sortBy = 'name'})
-      : _favorites = favorites,
-        super._();
+  const _$FavoritesInitialImpl({
+    final List<Character> favorites = const [],
+    this.sortBy = 'name',
+  }) : _favorites = favorites,
+       super._();
 
   final List<Character> _favorites;
   @override
@@ -982,21 +992,28 @@ class _$FavoritesInitialImpl extends FavoritesInitial {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FavoritesInitialImpl &&
-            const DeepCollectionEquality()
-                .equals(other._favorites, _favorites) &&
+            const DeepCollectionEquality().equals(
+              other._favorites,
+              _favorites,
+            ) &&
             (identical(other.sortBy, sortBy) || other.sortBy == sortBy));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_favorites), sortBy);
+    runtimeType,
+    const DeepCollectionEquality().hash(_favorites),
+    sortBy,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$FavoritesInitialImplCopyWith<_$FavoritesInitialImpl> get copyWith =>
       __$$FavoritesInitialImplCopyWithImpl<_$FavoritesInitialImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1005,8 +1022,11 @@ class _$FavoritesInitialImpl extends FavoritesInitial {
     required TResult Function(List<Character> favorites, String sortBy) loading,
     required TResult Function(List<Character> favorites, String sortBy) loaded,
     required TResult Function(
-            String message, List<Character> favorites, String sortBy)
-        error,
+      String message,
+      List<Character> favorites,
+      String sortBy,
+    )
+    error,
   }) {
     return initial(favorites, sortBy);
   }
@@ -1018,7 +1038,7 @@ class _$FavoritesInitialImpl extends FavoritesInitial {
     TResult? Function(List<Character> favorites, String sortBy)? loading,
     TResult? Function(List<Character> favorites, String sortBy)? loaded,
     TResult? Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
   }) {
     return initial?.call(favorites, sortBy);
   }
@@ -1030,7 +1050,7 @@ class _$FavoritesInitialImpl extends FavoritesInitial {
     TResult Function(List<Character> favorites, String sortBy)? loading,
     TResult Function(List<Character> favorites, String sortBy)? loaded,
     TResult Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -1078,9 +1098,10 @@ class _$FavoritesInitialImpl extends FavoritesInitial {
 }
 
 abstract class FavoritesInitial extends FavoritesState {
-  const factory FavoritesInitial(
-      {final List<Character> favorites,
-      final String sortBy}) = _$FavoritesInitialImpl;
+  const factory FavoritesInitial({
+    final List<Character> favorites,
+    final String sortBy,
+  }) = _$FavoritesInitialImpl;
   const FavoritesInitial._() : super._();
 
   @override
@@ -1096,9 +1117,10 @@ abstract class FavoritesInitial extends FavoritesState {
 /// @nodoc
 abstract class _$$FavoritesLoadingImplCopyWith<$Res>
     implements $FavoritesStateCopyWith<$Res> {
-  factory _$$FavoritesLoadingImplCopyWith(_$FavoritesLoadingImpl value,
-          $Res Function(_$FavoritesLoadingImpl) then) =
-      __$$FavoritesLoadingImplCopyWithImpl<$Res>;
+  factory _$$FavoritesLoadingImplCopyWith(
+    _$FavoritesLoadingImpl value,
+    $Res Function(_$FavoritesLoadingImpl) then,
+  ) = __$$FavoritesLoadingImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Character> favorites, String sortBy});
@@ -1108,36 +1130,37 @@ abstract class _$$FavoritesLoadingImplCopyWith<$Res>
 class __$$FavoritesLoadingImplCopyWithImpl<$Res>
     extends _$FavoritesStateCopyWithImpl<$Res, _$FavoritesLoadingImpl>
     implements _$$FavoritesLoadingImplCopyWith<$Res> {
-  __$$FavoritesLoadingImplCopyWithImpl(_$FavoritesLoadingImpl _value,
-      $Res Function(_$FavoritesLoadingImpl) _then)
-      : super(_value, _then);
+  __$$FavoritesLoadingImplCopyWithImpl(
+    _$FavoritesLoadingImpl _value,
+    $Res Function(_$FavoritesLoadingImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? favorites = null,
-    Object? sortBy = null,
-  }) {
-    return _then(_$FavoritesLoadingImpl(
-      favorites: null == favorites
-          ? _value._favorites
-          : favorites // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      sortBy: null == sortBy
-          ? _value.sortBy
-          : sortBy // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? favorites = null, Object? sortBy = null}) {
+    return _then(
+      _$FavoritesLoadingImpl(
+        favorites: null == favorites
+            ? _value._favorites
+            : favorites // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        sortBy: null == sortBy
+            ? _value.sortBy
+            : sortBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$FavoritesLoadingImpl extends FavoritesLoading {
-  const _$FavoritesLoadingImpl(
-      {final List<Character> favorites = const [], this.sortBy = 'name'})
-      : _favorites = favorites,
-        super._();
+  const _$FavoritesLoadingImpl({
+    final List<Character> favorites = const [],
+    this.sortBy = 'name',
+  }) : _favorites = favorites,
+       super._();
 
   final List<Character> _favorites;
   @override
@@ -1162,21 +1185,28 @@ class _$FavoritesLoadingImpl extends FavoritesLoading {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FavoritesLoadingImpl &&
-            const DeepCollectionEquality()
-                .equals(other._favorites, _favorites) &&
+            const DeepCollectionEquality().equals(
+              other._favorites,
+              _favorites,
+            ) &&
             (identical(other.sortBy, sortBy) || other.sortBy == sortBy));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_favorites), sortBy);
+    runtimeType,
+    const DeepCollectionEquality().hash(_favorites),
+    sortBy,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$FavoritesLoadingImplCopyWith<_$FavoritesLoadingImpl> get copyWith =>
       __$$FavoritesLoadingImplCopyWithImpl<_$FavoritesLoadingImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1185,8 +1215,11 @@ class _$FavoritesLoadingImpl extends FavoritesLoading {
     required TResult Function(List<Character> favorites, String sortBy) loading,
     required TResult Function(List<Character> favorites, String sortBy) loaded,
     required TResult Function(
-            String message, List<Character> favorites, String sortBy)
-        error,
+      String message,
+      List<Character> favorites,
+      String sortBy,
+    )
+    error,
   }) {
     return loading(favorites, sortBy);
   }
@@ -1198,7 +1231,7 @@ class _$FavoritesLoadingImpl extends FavoritesLoading {
     TResult? Function(List<Character> favorites, String sortBy)? loading,
     TResult? Function(List<Character> favorites, String sortBy)? loaded,
     TResult? Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
   }) {
     return loading?.call(favorites, sortBy);
   }
@@ -1210,7 +1243,7 @@ class _$FavoritesLoadingImpl extends FavoritesLoading {
     TResult Function(List<Character> favorites, String sortBy)? loading,
     TResult Function(List<Character> favorites, String sortBy)? loaded,
     TResult Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -1258,9 +1291,10 @@ class _$FavoritesLoadingImpl extends FavoritesLoading {
 }
 
 abstract class FavoritesLoading extends FavoritesState {
-  const factory FavoritesLoading(
-      {final List<Character> favorites,
-      final String sortBy}) = _$FavoritesLoadingImpl;
+  const factory FavoritesLoading({
+    final List<Character> favorites,
+    final String sortBy,
+  }) = _$FavoritesLoadingImpl;
   const FavoritesLoading._() : super._();
 
   @override
@@ -1276,9 +1310,10 @@ abstract class FavoritesLoading extends FavoritesState {
 /// @nodoc
 abstract class _$$FavoritesLoadedImplCopyWith<$Res>
     implements $FavoritesStateCopyWith<$Res> {
-  factory _$$FavoritesLoadedImplCopyWith(_$FavoritesLoadedImpl value,
-          $Res Function(_$FavoritesLoadedImpl) then) =
-      __$$FavoritesLoadedImplCopyWithImpl<$Res>;
+  factory _$$FavoritesLoadedImplCopyWith(
+    _$FavoritesLoadedImpl value,
+    $Res Function(_$FavoritesLoadedImpl) then,
+  ) = __$$FavoritesLoadedImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Character> favorites, String sortBy});
@@ -1289,35 +1324,36 @@ class __$$FavoritesLoadedImplCopyWithImpl<$Res>
     extends _$FavoritesStateCopyWithImpl<$Res, _$FavoritesLoadedImpl>
     implements _$$FavoritesLoadedImplCopyWith<$Res> {
   __$$FavoritesLoadedImplCopyWithImpl(
-      _$FavoritesLoadedImpl _value, $Res Function(_$FavoritesLoadedImpl) _then)
-      : super(_value, _then);
+    _$FavoritesLoadedImpl _value,
+    $Res Function(_$FavoritesLoadedImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? favorites = null,
-    Object? sortBy = null,
-  }) {
-    return _then(_$FavoritesLoadedImpl(
-      favorites: null == favorites
-          ? _value._favorites
-          : favorites // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      sortBy: null == sortBy
-          ? _value.sortBy
-          : sortBy // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? favorites = null, Object? sortBy = null}) {
+    return _then(
+      _$FavoritesLoadedImpl(
+        favorites: null == favorites
+            ? _value._favorites
+            : favorites // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        sortBy: null == sortBy
+            ? _value.sortBy
+            : sortBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$FavoritesLoadedImpl extends FavoritesLoaded {
-  const _$FavoritesLoadedImpl(
-      {required final List<Character> favorites, this.sortBy = 'name'})
-      : _favorites = favorites,
-        super._();
+  const _$FavoritesLoadedImpl({
+    required final List<Character> favorites,
+    this.sortBy = 'name',
+  }) : _favorites = favorites,
+       super._();
 
   final List<Character> _favorites;
   @override
@@ -1341,21 +1377,28 @@ class _$FavoritesLoadedImpl extends FavoritesLoaded {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FavoritesLoadedImpl &&
-            const DeepCollectionEquality()
-                .equals(other._favorites, _favorites) &&
+            const DeepCollectionEquality().equals(
+              other._favorites,
+              _favorites,
+            ) &&
             (identical(other.sortBy, sortBy) || other.sortBy == sortBy));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_favorites), sortBy);
+    runtimeType,
+    const DeepCollectionEquality().hash(_favorites),
+    sortBy,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$FavoritesLoadedImplCopyWith<_$FavoritesLoadedImpl> get copyWith =>
       __$$FavoritesLoadedImplCopyWithImpl<_$FavoritesLoadedImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1364,8 +1407,11 @@ class _$FavoritesLoadedImpl extends FavoritesLoaded {
     required TResult Function(List<Character> favorites, String sortBy) loading,
     required TResult Function(List<Character> favorites, String sortBy) loaded,
     required TResult Function(
-            String message, List<Character> favorites, String sortBy)
-        error,
+      String message,
+      List<Character> favorites,
+      String sortBy,
+    )
+    error,
   }) {
     return loaded(favorites, sortBy);
   }
@@ -1377,7 +1423,7 @@ class _$FavoritesLoadedImpl extends FavoritesLoaded {
     TResult? Function(List<Character> favorites, String sortBy)? loading,
     TResult? Function(List<Character> favorites, String sortBy)? loaded,
     TResult? Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
   }) {
     return loaded?.call(favorites, sortBy);
   }
@@ -1389,7 +1435,7 @@ class _$FavoritesLoadedImpl extends FavoritesLoaded {
     TResult Function(List<Character> favorites, String sortBy)? loading,
     TResult Function(List<Character> favorites, String sortBy)? loaded,
     TResult Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -1437,9 +1483,10 @@ class _$FavoritesLoadedImpl extends FavoritesLoaded {
 }
 
 abstract class FavoritesLoaded extends FavoritesState {
-  const factory FavoritesLoaded(
-      {required final List<Character> favorites,
-      final String sortBy}) = _$FavoritesLoadedImpl;
+  const factory FavoritesLoaded({
+    required final List<Character> favorites,
+    final String sortBy,
+  }) = _$FavoritesLoadedImpl;
   const FavoritesLoaded._() : super._();
 
   @override
@@ -1455,9 +1502,10 @@ abstract class FavoritesLoaded extends FavoritesState {
 /// @nodoc
 abstract class _$$FavoritesErrorImplCopyWith<$Res>
     implements $FavoritesStateCopyWith<$Res> {
-  factory _$$FavoritesErrorImplCopyWith(_$FavoritesErrorImpl value,
-          $Res Function(_$FavoritesErrorImpl) then) =
-      __$$FavoritesErrorImplCopyWithImpl<$Res>;
+  factory _$$FavoritesErrorImplCopyWith(
+    _$FavoritesErrorImpl value,
+    $Res Function(_$FavoritesErrorImpl) then,
+  ) = __$$FavoritesErrorImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String message, List<Character> favorites, String sortBy});
@@ -1468,8 +1516,9 @@ class __$$FavoritesErrorImplCopyWithImpl<$Res>
     extends _$FavoritesStateCopyWithImpl<$Res, _$FavoritesErrorImpl>
     implements _$$FavoritesErrorImplCopyWith<$Res> {
   __$$FavoritesErrorImplCopyWithImpl(
-      _$FavoritesErrorImpl _value, $Res Function(_$FavoritesErrorImpl) _then)
-      : super(_value, _then);
+    _$FavoritesErrorImpl _value,
+    $Res Function(_$FavoritesErrorImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -1478,32 +1527,34 @@ class __$$FavoritesErrorImplCopyWithImpl<$Res>
     Object? favorites = null,
     Object? sortBy = null,
   }) {
-    return _then(_$FavoritesErrorImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      favorites: null == favorites
-          ? _value._favorites
-          : favorites // ignore: cast_nullable_to_non_nullable
-              as List<Character>,
-      sortBy: null == sortBy
-          ? _value.sortBy
-          : sortBy // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$FavoritesErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        favorites: null == favorites
+            ? _value._favorites
+            : favorites // ignore: cast_nullable_to_non_nullable
+                  as List<Character>,
+        sortBy: null == sortBy
+            ? _value.sortBy
+            : sortBy // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$FavoritesErrorImpl extends FavoritesError {
-  const _$FavoritesErrorImpl(
-      {required this.message,
-      final List<Character> favorites = const [],
-      this.sortBy = 'name'})
-      : _favorites = favorites,
-        super._();
+  const _$FavoritesErrorImpl({
+    required this.message,
+    final List<Character> favorites = const [],
+    this.sortBy = 'name',
+  }) : _favorites = favorites,
+       super._();
 
   @override
   final String message;
@@ -1531,21 +1582,29 @@ class _$FavoritesErrorImpl extends FavoritesError {
         (other.runtimeType == runtimeType &&
             other is _$FavoritesErrorImpl &&
             (identical(other.message, message) || other.message == message) &&
-            const DeepCollectionEquality()
-                .equals(other._favorites, _favorites) &&
+            const DeepCollectionEquality().equals(
+              other._favorites,
+              _favorites,
+            ) &&
             (identical(other.sortBy, sortBy) || other.sortBy == sortBy));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, message,
-      const DeepCollectionEquality().hash(_favorites), sortBy);
+  int get hashCode => Object.hash(
+    runtimeType,
+    message,
+    const DeepCollectionEquality().hash(_favorites),
+    sortBy,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$FavoritesErrorImplCopyWith<_$FavoritesErrorImpl> get copyWith =>
       __$$FavoritesErrorImplCopyWithImpl<_$FavoritesErrorImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1554,8 +1613,11 @@ class _$FavoritesErrorImpl extends FavoritesError {
     required TResult Function(List<Character> favorites, String sortBy) loading,
     required TResult Function(List<Character> favorites, String sortBy) loaded,
     required TResult Function(
-            String message, List<Character> favorites, String sortBy)
-        error,
+      String message,
+      List<Character> favorites,
+      String sortBy,
+    )
+    error,
   }) {
     return error(message, favorites, sortBy);
   }
@@ -1567,7 +1629,7 @@ class _$FavoritesErrorImpl extends FavoritesError {
     TResult? Function(List<Character> favorites, String sortBy)? loading,
     TResult? Function(List<Character> favorites, String sortBy)? loaded,
     TResult? Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
   }) {
     return error?.call(message, favorites, sortBy);
   }
@@ -1579,7 +1641,7 @@ class _$FavoritesErrorImpl extends FavoritesError {
     TResult Function(List<Character> favorites, String sortBy)? loading,
     TResult Function(List<Character> favorites, String sortBy)? loaded,
     TResult Function(String message, List<Character> favorites, String sortBy)?
-        error,
+    error,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -1627,10 +1689,11 @@ class _$FavoritesErrorImpl extends FavoritesError {
 }
 
 abstract class FavoritesError extends FavoritesState {
-  const factory FavoritesError(
-      {required final String message,
-      final List<Character> favorites,
-      final String sortBy}) = _$FavoritesErrorImpl;
+  const factory FavoritesError({
+    required final String message,
+    final List<Character> favorites,
+    final String sortBy,
+  }) = _$FavoritesErrorImpl;
   const FavoritesError._() : super._();
 
   String get message;

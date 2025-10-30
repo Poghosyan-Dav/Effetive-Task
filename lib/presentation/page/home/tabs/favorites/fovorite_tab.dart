@@ -2,14 +2,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../domain/entities/character.dart';
-import '../../../../../features/core/constants/app_strings.dart';
-import '../../../../../features/core/constants/app_constants.dart'; // Добавьте этот импорт
-import '../../../../widget/character_card_widget.dart';
-import '../../../../widget/empty_state_widget.dart';
-import '../../../../widget/error_retry_widget.dart';
-import '../../../../widget/loading_indicator.dart';
-import 'bloc/favorites_bloc.dart';
+import 'package:effective_mobile_task/domain/entities/character.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/features/core/constants/app_constants.dart'; // Добавьте этот импорт
+import 'package:effective_mobile_task/presentation/widget/character_card_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/empty_state_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/error_retry_widget.dart';
+import 'package:effective_mobile_task/presentation/widget/loading_indicator.dart';
+import 'package:effective_mobile_task/presentation/page/home/tabs/favorites/bloc/favorites_bloc.dart';
 
 @RoutePage()
 class FavoritesScreen extends StatefulWidget {
@@ -51,7 +51,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ),
               PopupMenuItem(
                 value: AppConstants.sortByNameDesc, // This should be the value
-                child: Text(AppStrings.sortByNameDesc), // This is what user sees
+                child: Text(
+                  AppStrings.sortByNameDesc,
+                ), // This is what user sees
               ),
               PopupMenuItem(
                 value: AppConstants.sortByStatus,
@@ -79,18 +81,18 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             loaded: (state) => _buildFavoritesList(state.favorites),
             error: (state) => state.favorites.isEmpty
                 ? ErrorRetryWidget(
-              message: state.message,
-              onRetry: _loadFavorites,
-            )
+                    message: state.message,
+                    onRetry: _loadFavorites,
+                  )
                 : Column(
-              children: [
-                Expanded(child: _buildFavoritesList(state.favorites)),
-                ErrorRetryWidget(
-                  message: state.message,
-                  onRetry: _loadFavorites,
-                ),
-              ],
-            ),
+                    children: [
+                      Expanded(child: _buildFavoritesList(state.favorites)),
+                      ErrorRetryWidget(
+                        message: state.message,
+                        onRetry: _loadFavorites,
+                      ),
+                    ],
+                  ),
           );
         },
       ),
@@ -125,7 +127,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
           TextButton(
             onPressed: () {
-              context.read<FavoritesBloc>().add(const FavoritesEvent.clearFavorites());
+              context.read<FavoritesBloc>().add(
+                const FavoritesEvent.clearFavorites(),
+              );
               Navigator.pop(context);
             },
             child: Text(AppStrings.clear),

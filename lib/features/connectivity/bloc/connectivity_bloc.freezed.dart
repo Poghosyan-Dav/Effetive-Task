@@ -12,7 +12,8 @@ part of 'connectivity_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$ConnectivityEvent {
@@ -20,47 +21,42 @@ mixin _$ConnectivityEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() checkConnection,
     required TResult Function(ConnectivityResult result) connectionChanged,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? checkConnection,
     TResult? Function(ConnectivityResult result)? connectionChanged,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? checkConnection,
     TResult Function(ConnectivityResult result)? connectionChanged,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(CheckConnection value) checkConnection,
     required TResult Function(ConnectionChanged value) connectionChanged,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(CheckConnection value)? checkConnection,
     TResult? Function(ConnectionChanged value)? connectionChanged,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(CheckConnection value)? checkConnection,
     TResult Function(ConnectionChanged value)? connectionChanged,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ConnectivityEventCopyWith<$Res> {
   factory $ConnectivityEventCopyWith(
-          ConnectivityEvent value, $Res Function(ConnectivityEvent) then) =
-      _$ConnectivityEventCopyWithImpl<$Res, ConnectivityEvent>;
+    ConnectivityEvent value,
+    $Res Function(ConnectivityEvent) then,
+  ) = _$ConnectivityEventCopyWithImpl<$Res, ConnectivityEvent>;
 }
 
 /// @nodoc
@@ -76,9 +72,10 @@ class _$ConnectivityEventCopyWithImpl<$Res, $Val extends ConnectivityEvent>
 
 /// @nodoc
 abstract class _$$CheckConnectionImplCopyWith<$Res> {
-  factory _$$CheckConnectionImplCopyWith(_$CheckConnectionImpl value,
-          $Res Function(_$CheckConnectionImpl) then) =
-      __$$CheckConnectionImplCopyWithImpl<$Res>;
+  factory _$$CheckConnectionImplCopyWith(
+    _$CheckConnectionImpl value,
+    $Res Function(_$CheckConnectionImpl) then,
+  ) = __$$CheckConnectionImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -86,8 +83,9 @@ class __$$CheckConnectionImplCopyWithImpl<$Res>
     extends _$ConnectivityEventCopyWithImpl<$Res, _$CheckConnectionImpl>
     implements _$$CheckConnectionImplCopyWith<$Res> {
   __$$CheckConnectionImplCopyWithImpl(
-      _$CheckConnectionImpl _value, $Res Function(_$CheckConnectionImpl) _then)
-      : super(_value, _then);
+    _$CheckConnectionImpl _value,
+    $Res Function(_$CheckConnectionImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -178,9 +176,10 @@ abstract class CheckConnection implements ConnectivityEvent {
 
 /// @nodoc
 abstract class _$$ConnectionChangedImplCopyWith<$Res> {
-  factory _$$ConnectionChangedImplCopyWith(_$ConnectionChangedImpl value,
-          $Res Function(_$ConnectionChangedImpl) then) =
-      __$$ConnectionChangedImplCopyWithImpl<$Res>;
+  factory _$$ConnectionChangedImplCopyWith(
+    _$ConnectionChangedImpl value,
+    $Res Function(_$ConnectionChangedImpl) then,
+  ) = __$$ConnectionChangedImplCopyWithImpl<$Res>;
   @useResult
   $Res call({ConnectivityResult result});
 }
@@ -189,21 +188,22 @@ abstract class _$$ConnectionChangedImplCopyWith<$Res> {
 class __$$ConnectionChangedImplCopyWithImpl<$Res>
     extends _$ConnectivityEventCopyWithImpl<$Res, _$ConnectionChangedImpl>
     implements _$$ConnectionChangedImplCopyWith<$Res> {
-  __$$ConnectionChangedImplCopyWithImpl(_$ConnectionChangedImpl _value,
-      $Res Function(_$ConnectionChangedImpl) _then)
-      : super(_value, _then);
+  __$$ConnectionChangedImplCopyWithImpl(
+    _$ConnectionChangedImpl _value,
+    $Res Function(_$ConnectionChangedImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? result = null,
-  }) {
-    return _then(_$ConnectionChangedImpl(
-      null == result
-          ? _value.result
-          : result // ignore: cast_nullable_to_non_nullable
-              as ConnectivityResult,
-    ));
+  $Res call({Object? result = null}) {
+    return _then(
+      _$ConnectionChangedImpl(
+        null == result
+            ? _value.result
+            : result // ignore: cast_nullable_to_non_nullable
+                  as ConnectivityResult,
+      ),
+    );
   }
 }
 
@@ -236,7 +236,9 @@ class _$ConnectionChangedImpl implements ConnectionChanged {
   @pragma('vm:prefer-inline')
   _$$ConnectionChangedImplCopyWith<_$ConnectionChangedImpl> get copyWith =>
       __$$ConnectionChangedImplCopyWithImpl<_$ConnectionChangedImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -320,8 +322,7 @@ mixin _$ConnectivityState {
     required TResult Function() connected,
     required TResult Function() disconnected,
     required TResult Function(String message) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
@@ -329,8 +330,7 @@ mixin _$ConnectivityState {
     TResult? Function()? connected,
     TResult? Function()? disconnected,
     TResult? Function(String message)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
@@ -339,8 +339,7 @@ mixin _$ConnectivityState {
     TResult Function()? disconnected,
     TResult Function(String message)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(ConnectivityInitial value) initial,
@@ -348,8 +347,7 @@ mixin _$ConnectivityState {
     required TResult Function(ConnectivityConnected value) connected,
     required TResult Function(ConnectivityDisconnected value) disconnected,
     required TResult Function(ConnectivityError value) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(ConnectivityInitial value)? initial,
@@ -357,8 +355,7 @@ mixin _$ConnectivityState {
     TResult? Function(ConnectivityConnected value)? connected,
     TResult? Function(ConnectivityDisconnected value)? disconnected,
     TResult? Function(ConnectivityError value)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(ConnectivityInitial value)? initial,
@@ -367,15 +364,15 @@ mixin _$ConnectivityState {
     TResult Function(ConnectivityDisconnected value)? disconnected,
     TResult Function(ConnectivityError value)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ConnectivityStateCopyWith<$Res> {
   factory $ConnectivityStateCopyWith(
-          ConnectivityState value, $Res Function(ConnectivityState) then) =
-      _$ConnectivityStateCopyWithImpl<$Res, ConnectivityState>;
+    ConnectivityState value,
+    $Res Function(ConnectivityState) then,
+  ) = _$ConnectivityStateCopyWithImpl<$Res, ConnectivityState>;
 }
 
 /// @nodoc
@@ -391,18 +388,20 @@ class _$ConnectivityStateCopyWithImpl<$Res, $Val extends ConnectivityState>
 
 /// @nodoc
 abstract class _$$ConnectivityInitialImplCopyWith<$Res> {
-  factory _$$ConnectivityInitialImplCopyWith(_$ConnectivityInitialImpl value,
-          $Res Function(_$ConnectivityInitialImpl) then) =
-      __$$ConnectivityInitialImplCopyWithImpl<$Res>;
+  factory _$$ConnectivityInitialImplCopyWith(
+    _$ConnectivityInitialImpl value,
+    $Res Function(_$ConnectivityInitialImpl) then,
+  ) = __$$ConnectivityInitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ConnectivityInitialImplCopyWithImpl<$Res>
     extends _$ConnectivityStateCopyWithImpl<$Res, _$ConnectivityInitialImpl>
     implements _$$ConnectivityInitialImplCopyWith<$Res> {
-  __$$ConnectivityInitialImplCopyWithImpl(_$ConnectivityInitialImpl _value,
-      $Res Function(_$ConnectivityInitialImpl) _then)
-      : super(_value, _then);
+  __$$ConnectivityInitialImplCopyWithImpl(
+    _$ConnectivityInitialImpl _value,
+    $Res Function(_$ConnectivityInitialImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -512,18 +511,20 @@ abstract class ConnectivityInitial implements ConnectivityState {
 
 /// @nodoc
 abstract class _$$ConnectivityCheckingImplCopyWith<$Res> {
-  factory _$$ConnectivityCheckingImplCopyWith(_$ConnectivityCheckingImpl value,
-          $Res Function(_$ConnectivityCheckingImpl) then) =
-      __$$ConnectivityCheckingImplCopyWithImpl<$Res>;
+  factory _$$ConnectivityCheckingImplCopyWith(
+    _$ConnectivityCheckingImpl value,
+    $Res Function(_$ConnectivityCheckingImpl) then,
+  ) = __$$ConnectivityCheckingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ConnectivityCheckingImplCopyWithImpl<$Res>
     extends _$ConnectivityStateCopyWithImpl<$Res, _$ConnectivityCheckingImpl>
     implements _$$ConnectivityCheckingImplCopyWith<$Res> {
-  __$$ConnectivityCheckingImplCopyWithImpl(_$ConnectivityCheckingImpl _value,
-      $Res Function(_$ConnectivityCheckingImpl) _then)
-      : super(_value, _then);
+  __$$ConnectivityCheckingImplCopyWithImpl(
+    _$ConnectivityCheckingImpl _value,
+    $Res Function(_$ConnectivityCheckingImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -634,18 +635,19 @@ abstract class ConnectivityChecking implements ConnectivityState {
 /// @nodoc
 abstract class _$$ConnectivityConnectedImplCopyWith<$Res> {
   factory _$$ConnectivityConnectedImplCopyWith(
-          _$ConnectivityConnectedImpl value,
-          $Res Function(_$ConnectivityConnectedImpl) then) =
-      __$$ConnectivityConnectedImplCopyWithImpl<$Res>;
+    _$ConnectivityConnectedImpl value,
+    $Res Function(_$ConnectivityConnectedImpl) then,
+  ) = __$$ConnectivityConnectedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ConnectivityConnectedImplCopyWithImpl<$Res>
     extends _$ConnectivityStateCopyWithImpl<$Res, _$ConnectivityConnectedImpl>
     implements _$$ConnectivityConnectedImplCopyWith<$Res> {
-  __$$ConnectivityConnectedImplCopyWithImpl(_$ConnectivityConnectedImpl _value,
-      $Res Function(_$ConnectivityConnectedImpl) _then)
-      : super(_value, _then);
+  __$$ConnectivityConnectedImplCopyWithImpl(
+    _$ConnectivityConnectedImpl _value,
+    $Res Function(_$ConnectivityConnectedImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -756,20 +758,20 @@ abstract class ConnectivityConnected implements ConnectivityState {
 /// @nodoc
 abstract class _$$ConnectivityDisconnectedImplCopyWith<$Res> {
   factory _$$ConnectivityDisconnectedImplCopyWith(
-          _$ConnectivityDisconnectedImpl value,
-          $Res Function(_$ConnectivityDisconnectedImpl) then) =
-      __$$ConnectivityDisconnectedImplCopyWithImpl<$Res>;
+    _$ConnectivityDisconnectedImpl value,
+    $Res Function(_$ConnectivityDisconnectedImpl) then,
+  ) = __$$ConnectivityDisconnectedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ConnectivityDisconnectedImplCopyWithImpl<$Res>
-    extends _$ConnectivityStateCopyWithImpl<$Res,
-        _$ConnectivityDisconnectedImpl>
+    extends
+        _$ConnectivityStateCopyWithImpl<$Res, _$ConnectivityDisconnectedImpl>
     implements _$$ConnectivityDisconnectedImplCopyWith<$Res> {
   __$$ConnectivityDisconnectedImplCopyWithImpl(
-      _$ConnectivityDisconnectedImpl _value,
-      $Res Function(_$ConnectivityDisconnectedImpl) _then)
-      : super(_value, _then);
+    _$ConnectivityDisconnectedImpl _value,
+    $Res Function(_$ConnectivityDisconnectedImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -879,9 +881,10 @@ abstract class ConnectivityDisconnected implements ConnectivityState {
 
 /// @nodoc
 abstract class _$$ConnectivityErrorImplCopyWith<$Res> {
-  factory _$$ConnectivityErrorImplCopyWith(_$ConnectivityErrorImpl value,
-          $Res Function(_$ConnectivityErrorImpl) then) =
-      __$$ConnectivityErrorImplCopyWithImpl<$Res>;
+  factory _$$ConnectivityErrorImplCopyWith(
+    _$ConnectivityErrorImpl value,
+    $Res Function(_$ConnectivityErrorImpl) then,
+  ) = __$$ConnectivityErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -890,21 +893,22 @@ abstract class _$$ConnectivityErrorImplCopyWith<$Res> {
 class __$$ConnectivityErrorImplCopyWithImpl<$Res>
     extends _$ConnectivityStateCopyWithImpl<$Res, _$ConnectivityErrorImpl>
     implements _$$ConnectivityErrorImplCopyWith<$Res> {
-  __$$ConnectivityErrorImplCopyWithImpl(_$ConnectivityErrorImpl _value,
-      $Res Function(_$ConnectivityErrorImpl) _then)
-      : super(_value, _then);
+  __$$ConnectivityErrorImplCopyWithImpl(
+    _$ConnectivityErrorImpl _value,
+    $Res Function(_$ConnectivityErrorImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$ConnectivityErrorImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? message = null}) {
+    return _then(
+      _$ConnectivityErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -937,7 +941,9 @@ class _$ConnectivityErrorImpl implements ConnectivityError {
   @pragma('vm:prefer-inline')
   _$$ConnectivityErrorImplCopyWith<_$ConnectivityErrorImpl> get copyWith =>
       __$$ConnectivityErrorImplCopyWithImpl<_$ConnectivityErrorImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs

@@ -12,7 +12,8 @@ part of 'app_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$AppEvent {
@@ -21,45 +22,39 @@ mixin _$AppEvent {
     required TResult Function() initialize,
     required TResult Function() toggleTheme,
     required TResult Function(String language) changeLanguage,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initialize,
     TResult? Function()? toggleTheme,
     TResult? Function(String language)? changeLanguage,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initialize,
     TResult Function()? toggleTheme,
     TResult Function(String language)? changeLanguage,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(Initialize value) initialize,
     required TResult Function(ToggleTheme value) toggleTheme,
     required TResult Function(ChangeLanguage value) changeLanguage,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(Initialize value)? initialize,
     TResult? Function(ToggleTheme value)? toggleTheme,
     TResult? Function(ChangeLanguage value)? changeLanguage,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(Initialize value)? initialize,
     TResult Function(ToggleTheme value)? toggleTheme,
     TResult Function(ChangeLanguage value)? changeLanguage,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -82,8 +77,9 @@ class _$AppEventCopyWithImpl<$Res, $Val extends AppEvent>
 /// @nodoc
 abstract class _$$InitializeImplCopyWith<$Res> {
   factory _$$InitializeImplCopyWith(
-          _$InitializeImpl value, $Res Function(_$InitializeImpl) then) =
-      __$$InitializeImplCopyWithImpl<$Res>;
+    _$InitializeImpl value,
+    $Res Function(_$InitializeImpl) then,
+  ) = __$$InitializeImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -91,8 +87,9 @@ class __$$InitializeImplCopyWithImpl<$Res>
     extends _$AppEventCopyWithImpl<$Res, _$InitializeImpl>
     implements _$$InitializeImplCopyWith<$Res> {
   __$$InitializeImplCopyWithImpl(
-      _$InitializeImpl _value, $Res Function(_$InitializeImpl) _then)
-      : super(_value, _then);
+    _$InitializeImpl _value,
+    $Res Function(_$InitializeImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -190,8 +187,9 @@ abstract class Initialize implements AppEvent {
 /// @nodoc
 abstract class _$$ToggleThemeImplCopyWith<$Res> {
   factory _$$ToggleThemeImplCopyWith(
-          _$ToggleThemeImpl value, $Res Function(_$ToggleThemeImpl) then) =
-      __$$ToggleThemeImplCopyWithImpl<$Res>;
+    _$ToggleThemeImpl value,
+    $Res Function(_$ToggleThemeImpl) then,
+  ) = __$$ToggleThemeImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -199,8 +197,9 @@ class __$$ToggleThemeImplCopyWithImpl<$Res>
     extends _$AppEventCopyWithImpl<$Res, _$ToggleThemeImpl>
     implements _$$ToggleThemeImplCopyWith<$Res> {
   __$$ToggleThemeImplCopyWithImpl(
-      _$ToggleThemeImpl _value, $Res Function(_$ToggleThemeImpl) _then)
-      : super(_value, _then);
+    _$ToggleThemeImpl _value,
+    $Res Function(_$ToggleThemeImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -297,9 +296,10 @@ abstract class ToggleTheme implements AppEvent {
 
 /// @nodoc
 abstract class _$$ChangeLanguageImplCopyWith<$Res> {
-  factory _$$ChangeLanguageImplCopyWith(_$ChangeLanguageImpl value,
-          $Res Function(_$ChangeLanguageImpl) then) =
-      __$$ChangeLanguageImplCopyWithImpl<$Res>;
+  factory _$$ChangeLanguageImplCopyWith(
+    _$ChangeLanguageImpl value,
+    $Res Function(_$ChangeLanguageImpl) then,
+  ) = __$$ChangeLanguageImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String language});
 }
@@ -309,20 +309,21 @@ class __$$ChangeLanguageImplCopyWithImpl<$Res>
     extends _$AppEventCopyWithImpl<$Res, _$ChangeLanguageImpl>
     implements _$$ChangeLanguageImplCopyWith<$Res> {
   __$$ChangeLanguageImplCopyWithImpl(
-      _$ChangeLanguageImpl _value, $Res Function(_$ChangeLanguageImpl) _then)
-      : super(_value, _then);
+    _$ChangeLanguageImpl _value,
+    $Res Function(_$ChangeLanguageImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? language = null,
-  }) {
-    return _then(_$ChangeLanguageImpl(
-      null == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? language = null}) {
+    return _then(
+      _$ChangeLanguageImpl(
+        null == language
+            ? _value.language
+            : language // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -356,7 +357,9 @@ class _$ChangeLanguageImpl implements ChangeLanguage {
   @pragma('vm:prefer-inline')
   _$$ChangeLanguageImplCopyWith<_$ChangeLanguageImpl> get copyWith =>
       __$$ChangeLanguageImplCopyWithImpl<_$ChangeLanguageImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -472,20 +475,23 @@ class _$AppStateCopyWithImpl<$Res, $Val extends AppState>
     Object? language = null,
     Object? isInitialized = null,
   }) {
-    return _then(_value.copyWith(
-      isDarkMode: null == isDarkMode
-          ? _value.isDarkMode
-          : isDarkMode // ignore: cast_nullable_to_non_nullable
-              as bool,
-      language: null == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String,
-      isInitialized: null == isInitialized
-          ? _value.isInitialized
-          : isInitialized // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isDarkMode: null == isDarkMode
+                ? _value.isDarkMode
+                : isDarkMode // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            language: null == language
+                ? _value.language
+                : language // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isInitialized: null == isInitialized
+                ? _value.isInitialized
+                : isInitialized // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -493,8 +499,9 @@ class _$AppStateCopyWithImpl<$Res, $Val extends AppState>
 abstract class _$$AppStateImplCopyWith<$Res>
     implements $AppStateCopyWith<$Res> {
   factory _$$AppStateImplCopyWith(
-          _$AppStateImpl value, $Res Function(_$AppStateImpl) then) =
-      __$$AppStateImplCopyWithImpl<$Res>;
+    _$AppStateImpl value,
+    $Res Function(_$AppStateImpl) then,
+  ) = __$$AppStateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isDarkMode, String language, bool isInitialized});
@@ -505,8 +512,9 @@ class __$$AppStateImplCopyWithImpl<$Res>
     extends _$AppStateCopyWithImpl<$Res, _$AppStateImpl>
     implements _$$AppStateImplCopyWith<$Res> {
   __$$AppStateImplCopyWithImpl(
-      _$AppStateImpl _value, $Res Function(_$AppStateImpl) _then)
-      : super(_value, _then);
+    _$AppStateImpl _value,
+    $Res Function(_$AppStateImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -515,30 +523,33 @@ class __$$AppStateImplCopyWithImpl<$Res>
     Object? language = null,
     Object? isInitialized = null,
   }) {
-    return _then(_$AppStateImpl(
-      isDarkMode: null == isDarkMode
-          ? _value.isDarkMode
-          : isDarkMode // ignore: cast_nullable_to_non_nullable
-              as bool,
-      language: null == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String,
-      isInitialized: null == isInitialized
-          ? _value.isInitialized
-          : isInitialized // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$AppStateImpl(
+        isDarkMode: null == isDarkMode
+            ? _value.isDarkMode
+            : isDarkMode // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        language: null == language
+            ? _value.language
+            : language // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isInitialized: null == isInitialized
+            ? _value.isInitialized
+            : isInitialized // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$AppStateImpl implements _AppState {
-  const _$AppStateImpl(
-      {required this.isDarkMode,
-      required this.language,
-      required this.isInitialized});
+  const _$AppStateImpl({
+    required this.isDarkMode,
+    required this.language,
+    required this.isInitialized,
+  });
 
   @override
   final bool isDarkMode;
@@ -577,10 +588,11 @@ class _$AppStateImpl implements _AppState {
 }
 
 abstract class _AppState implements AppState {
-  const factory _AppState(
-      {required final bool isDarkMode,
-      required final String language,
-      required final bool isInitialized}) = _$AppStateImpl;
+  const factory _AppState({
+    required final bool isDarkMode,
+    required final String language,
+    required final bool isInitialized,
+  }) = _$AppStateImpl;
 
   @override
   bool get isDarkMode;

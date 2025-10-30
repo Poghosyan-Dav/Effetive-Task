@@ -2,9 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../features/core/constants/app_strings.dart';
-import '../../appbloc/app_bloc/app_bloc.dart';
-import '../../router/app_router.dart';
+import 'package:effective_mobile_task/features/core/constants/app_strings.dart';
+import 'package:effective_mobile_task/presentation/appbloc/app_bloc/app_bloc.dart';
+import 'package:effective_mobile_task/presentation/router/app_router.dart';
 
 @RoutePage()
 class HomeScreen extends StatelessWidget {
@@ -13,10 +13,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AutoTabsRouter(
-      routes: const [
-        CharactersRoute(),
-        FavoritesRoute(),
-      ],
+      routes: const [CharactersRoute(), FavoritesRoute()],
       builder: (context, child) {
         final tabsRouter = context.tabsRouter;
 
@@ -48,7 +45,9 @@ class HomeScreen extends StatelessWidget {
           ],
           backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           selectedItemColor: Theme.of(context).colorScheme.primary,
-          unselectedItemColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+          unselectedItemColor: Theme.of(
+            context,
+          ).colorScheme.onSurface.withValues(alpha: 0.6),
         );
       },
     );
